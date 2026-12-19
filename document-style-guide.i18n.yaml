@@ -1,0 +1,99 @@
+# 核对中英文版后，运行 `python scripts/check_i18n.py --write document-style-guide.md` 更新记录。
+/technical-writing-guide:
+  en: "56d14711b9d7884d"
+  zh: "02e8c6cd45103990"
+/technical-writing-guide/1-purpose:
+  en: "7900d53901f33954"
+  zh: "5cf52fa0dce5b87f"
+/technical-writing-guide/2-applying-the-rules:
+  en: "878c884c0b8123b0"
+  zh: "5b9c648da515b4f4"
+/technical-writing-guide/2-applying-the-rules/2-1-requirement-levels:
+  en: "4fcb5c0a9cb7145b"
+  zh: "8940874335829a5f"
+/technical-writing-guide/2-applying-the-rules/2-2-precedence:
+  en: "3444d5a8e84ad59f"
+  zh: "bb50eca103d87648"
+  rules: [GEN-001, GEN-002]
+/technical-writing-guide/2-applying-the-rules/2-3-defaults:
+  en: "2297c60514c930e2"
+  zh: "bbdf1810f676ff00"
+/technical-writing-guide/3-scope-and-exemptions:
+  en: "9dcf31a9b520957f"
+  zh: "bd6537043f0a7262"
+/technical-writing-guide/3-scope-and-exemptions/3-1-scope:
+  en: "8b3b1848b4560090"
+  zh: "d394bcd4cc193292"
+  rules: [AI-001, AI-002, AI-003]
+/technical-writing-guide/3-scope-and-exemptions/3-2-exemptions:
+  en: "a9256fc5365286f8"
+  zh: "888f1623a77a3b55"
+  rules: [AI-004, AI-005, AI-006]
+/technical-writing-guide/4-workflow:
+  en: "3263fbd18ee54c72"
+  zh: "e13cade8dfeadb96"
+  rules: [AI-101, AI-102, AI-103, AI-104, AI-105, AI-106]
+/technical-writing-guide/5-document-structure-and-filenames:
+  en: "f0721bf228cd02f2"
+  zh: "fa7487cf6a08b746"
+/technical-writing-guide/5-document-structure-and-filenames/5-1-headings:
+  en: "6f917bff7c45b481"
+  zh: "edb6fdc0d0b74dd6"
+  rules: [DOC-001, DOC-002, DOC-003, DOC-004, DOC-005]
+/technical-writing-guide/5-document-structure-and-filenames/5-2-manuals:
+  en: "547f275e825db8ca"
+  zh: "4d646c1236c806a6"
+  rules: [DOC-101]
+/technical-writing-guide/5-document-structure-and-filenames/5-3-filenames:
+  en: "cb21ca006f7ad1d5"
+  zh: "8c9350c64d86e3de"
+  rules: [DOC-201, DOC-202, DOC-203]
+/technical-writing-guide/6-paragraphs:
+  en: "d5c21a6221835cfc"
+  zh: "ddfade8e5206b661"
+  rules: [PAR-001, PAR-002, PAR-003, PAR-004, PAR-005]
+/technical-writing-guide/7-sentences-and-wording:
+  en: "b7e1e8caf586acd2"
+  zh: "a6acc88eba8e0c75"
+/technical-writing-guide/7-sentences-and-wording/7-1-sentence-length:
+  en: "e6f6fe4a01e5f01a"
+  zh: "3e35852c23ef771c"
+  rules: [TXT-001, TXT-002]
+/technical-writing-guide/7-sentences-and-wording/7-2-sentence-style:
+  en: "30a22db9600cd7bf"
+  zh: "c2d37c1ac1c3e552"
+  rules: [TXT-101, TXT-102, TXT-103, TXT-104, TXT-105, TXT-106, TXT-107, TXT-108, TXT-109, TXT-110, TXT-111]
+/technical-writing-guide/7-sentences-and-wording/7-3-instructions:
+  en: "0c4f025280c4fd52"
+  zh: "ac2054e1536eb169"
+  rules: [TXT-201, TXT-202, TXT-203, TXT-204, TXT-205]
+/technical-writing-guide/8-spacing:
+  en: "676e4ea1cb0802e3"
+  zh: "0022d63fdba98f80"
+  rules: [SPC-001, SPC-002, SPC-003, SPC-004]
+/technical-writing-guide/9-punctuation:
+  en: "340062494fb0864e"
+  zh: "ddfe55ff0da9a94b"
+/technical-writing-guide/9-punctuation/9-1-general-rules:
+  en: "13945daf77973f99"
+  zh: "e3c386eebcaea6ef"
+  rules: [PUN-001, PUN-002, PUN-003]
+/technical-writing-guide/9-punctuation/9-2-specific-marks:
+  en: "eeffa638415b0fa4"
+  zh: "96e31c3f92ebd669"
+  rules: [PUN-101, PUN-102, PUN-103, PUN-104, PUN-105, PUN-106, PUN-107, PUN-108, PUN-109, PUN-110, PUN-111]
+/technical-writing-guide/10-numbers:
+  en: "6253deeabd191a3a"
+  zh: "fe2fbf79386b28d2"
+  rules: [NUM-001, NUM-002, NUM-003, NUM-004, NUM-005, NUM-006, NUM-007]
+/technical-writing-guide/11-english-and-translation:
+  en: "4b6ddb2e03017a27"
+  zh: "114f1ce3853b0d8b"
+  rules: [ENG-001, ENG-002, ENG-003, ENG-004, ENG-005]
+/technical-writing-guide/12-attribution-and-sources:
+  en: "24c0e247ce0653d6"
+  zh: "f768f225a83572d5"
+  rules: [REF-001, REF-002, REF-003]
+/technical-writing-guide/13-final-review:
+  en: "17e36fa0d3d9374a"
+  zh: "9b56a49108c247a3"

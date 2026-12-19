@@ -1,0 +1,29 @@
+# 核对中英文版后，运行 `python scripts/check_i18n.py --write code-style-guide.md` 更新记录。
+/code-and-comment-style-guide:
+  en: "16e1a8d03ee3e0b9"
+  zh: "03abafc9d8903ddd"
+/code-and-comment-style-guide/1-principles:
+  en: "5720671dae1b910e"
+  zh: "2d93a319e9e80f54"
+/code-and-comment-style-guide/2-naming:
+  en: "c03ed48491913faf"
+  zh: "2a1db15f2cf52f0f"
+/code-and-comment-style-guide/2-naming/2-1-choosing-words:
+  en: "ea5f63eb91b35e4b"
+  zh: "91869e0fd663ac13"
+/code-and-comment-style-guide/2-naming/2-2-naming-conventions:
+  en: "7f5131dccbc8afe3"
+  zh: "43bf43d9380c1257"
+/code-and-comment-style-guide/3-code-expressions:
+  en: "765b0ea418c32d9f"
+  zh: "d6bd147275798f1e"
+/code-and-comment-style-guide/4-formatting:
+  en: "f580e3dda64dd60e"
+  zh: "6ff1f4a7b6f41d09"
+/code-and-comment-style-guide/5-comments-and-docstrings:
+  en: "535c76b25ab49267"
+  zh: "10192bf8eb554e04"
+  rules: [CMT-001, CMT-002, CMT-003, CMT-004, CMT-005, CMT-006, CMT-007, CMT-008]
+/code-and-comment-style-guide/6-final-review:
+  en: "a820d41c6933a409"
+  zh: "5a6dad3f6fd2aef8"
