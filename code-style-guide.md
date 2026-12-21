@@ -2,7 +2,7 @@
 
 English | [中文](code-style-guide.zh.md)
 
-This guide helps reviewers quickly understand code changes and assess their correctness. It covers naming, code expressions, formatting, and comments. Each project decides its architecture, implementation strategy, testing, and workflows.
+This guide helps reviewers quickly understand code changes and assess their correctness. It covers code readability, naming, code expressions, formatting, and comments. Each project decides its architecture, implementation strategy, testing, and workflows.
 
 ## 1. Principles
 
@@ -11,16 +11,30 @@ This guide helps reviewers quickly understand code changes and assess their corr
 - Preserve the syntax of code, commands, paths, URLs, identifiers, and tool directives.
 - When editing only comments, leave executable behavior unchanged.
 
-## 2. Naming
+## 2. Code readability principles
 
-### 2.1 Choosing words
+- Prioritize reducing the mental effort it takes to understand the code.
+- Use simple solutions for simple problems.
+- Keep the core business logic together so readers can follow it from top to bottom.
+- Avoid unnecessary function calls and jumps between files.
+- Avoid excessive abstraction, encapsulation, and design complexity.
+- Add extension points only when current requirements call for them.
+- Allow a little duplication if removing it would require a complex abstraction.
+- Use concise variable and function names that accurately convey their business meaning.
+- Use comments to explain why you chose an approach.
+- Keep necessary error handling and safety checks.
+- When several implementations are correct, prefer the easiest one to understand.
+
+## 3. Naming
+
+### 3.1 Choosing words
 
 - Readers should understand a name's purpose from its use without inspecting the implementation. When brevity and readability conflict, favor readability.
 - Use familiar English words in full. Avoid obscure terms, invented abbreviations, and unnecessary jargon.
 - For functions and methods, prefer a verb followed by its object. For a method that hashes content, `calculateContentHash()` is clearer than `digest()`.
 - Name variables for the data they hold. A boolean name should state the condition that makes it true. For example, `hasOutdatedRecords` indicates that at least one record is out of date.
 
-### 2.2 Naming conventions
+### 3.2 Naming conventions
 
 Follow the project's existing conventions. Where the project has none, choose a style such as `snake_case`, `camelCase`, or `PascalCase` according to the language, identifier type, and visibility.
 
@@ -34,19 +48,19 @@ Follow the project's existing conventions. Where the project has none, choose a 
 - Follow language conventions for classes, structs, interfaces, enums, and constants. For example, Python uses `PascalCase` for classes and `SCREAMING_SNAKE_CASE` for constants.
 - Preserve fixed field names in third-party interfaces. Map them to local names with serialization aliases, annotations, or adapters.
 
-## 3. Code expressions
+## 4. Code expressions
 
 - Prefer ordinary loops and clear branches. Avoid clever shorthand, nested expressions, complex call chains, and unnecessary type aliases.
 - Use idiomatic nullable types such as Python's `X | None` and TypeScript's `X | null`. Avoid layers of wrappers.
 - Preserve language and framework requirements for validation, serialization, asynchronous calls, and documentation generation.
 - Prefer direct, affirmative expressions. Avoid unnecessary double negatives and implicit conversions.
 
-## 4. Formatting
+## 5. Formatting
 
 - Follow existing formatters, static checks, indentation, line endings, import order, and line length conventions. Keep the current toolchain unless asked to change it.
 - Match nearby code when making local edits. Keep the style consistent within each block or expression.
 
-## 5. Comments and docstrings
+## 6. Comments and docstrings
 
 `CMT-001` Use the language the user specifies for this task. Otherwise, follow the project's language convention. If neither specifies a language, use Chinese in Chinese-language projects.
 
@@ -64,7 +78,7 @@ Follow the project's existing conventions. Where the project has none, choose a 
 
 `CMT-008` When the flow is hard to scan, first improve names, simplify branches, or split functions by responsibility. Add a comment next to the relevant code only if reviewers still need context to judge correctness.
 
-## 6. Final review
+## 7. Final review
 
 - Can reviewers quickly identify the main flow and key conditions from the code?
 - What information relevant to the review would be lost if an internal comment were removed?
