@@ -15,12 +15,16 @@ This guide helps reviewers quickly understand code changes and assess their corr
 
 - Prioritize reducing the mental effort it takes to understand the code.
 - Use simple solutions for simple problems.
+- Do not judge simplicity by line count.
 - Keep the core business logic together so readers can follow it from top to bottom.
+- Keep the steps within a function at roughly the same level of abstraction.
+- Use the main function to express the business flow. Extract complex implementation details into separate functions.
 - Avoid unnecessary function calls and jumps between files.
 - Avoid excessive abstraction, encapsulation, and design complexity.
 - Add extension points only when current requirements call for them.
 - Allow a little duplication if removing it would require a complex abstraction.
 - Use concise variable and function names that accurately convey their business meaning.
+- If readers have to mentally trace the code to understand its purpose, first try renaming variables, expressing the algorithm more clearly, or extracting a function.
 - Use comments to explain why you chose an approach.
 - Keep necessary error handling and safety checks.
 - When several implementations are correct, prefer the easiest one to understand.
