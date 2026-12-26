@@ -30,8 +30,8 @@
   zh: "888f1623a77a3b55"
   rules: [AI-004, AI-005, AI-006]
 /technical-writing-guide/4-workflow:
-  en: "3263fbd18ee54c72"
-  zh: "e13cade8dfeadb96"
+  en: "1c2925cff643a1f0"
+  zh: "3df9cb516862dc52"
   rules: [AI-101, AI-102, AI-103, AI-104, AI-105, AI-106]
 /technical-writing-guide/5-document-structure-and-filenames:
   en: "f0721bf228cd02f2"
@@ -49,19 +49,19 @@
   zh: "8c9350c64d86e3de"
   rules: [DOC-201, DOC-202, DOC-203]
 /technical-writing-guide/6-paragraphs:
-  en: "d5c21a6221835cfc"
-  zh: "ddfade8e5206b661"
+  en: "17eecc3fe5581c2a"
+  zh: "362c2985316ef6e5"
   rules: [PAR-001, PAR-002, PAR-003, PAR-004, PAR-005]
 /technical-writing-guide/7-sentences-and-wording:
   en: "b7e1e8caf586acd2"
   zh: "a6acc88eba8e0c75"
 /technical-writing-guide/7-sentences-and-wording/7-1-sentence-length:
-  en: "e6f6fe4a01e5f01a"
-  zh: "3e35852c23ef771c"
+  en: "352ce3caa752f3b4"
+  zh: "5736538151baacba"
   rules: [TXT-001, TXT-002]
 /technical-writing-guide/7-sentences-and-wording/7-2-sentence-style:
-  en: "30a22db9600cd7bf"
-  zh: "c2d37c1ac1c3e552"
+  en: "96a968db4f1dfd34"
+  zh: "0000d837ccbcb8e5"
   rules: [TXT-101, TXT-102, TXT-103, TXT-104, TXT-105, TXT-106, TXT-107, TXT-108, TXT-109, TXT-110, TXT-111]
 /technical-writing-guide/7-sentences-and-wording/7-3-instructions:
   en: "0c4f025280c4fd52"
@@ -79,12 +79,12 @@
   zh: "e3c386eebcaea6ef"
   rules: [PUN-001, PUN-002, PUN-003]
 /technical-writing-guide/9-punctuation/9-2-specific-marks:
-  en: "eeffa638415b0fa4"
-  zh: "96e31c3f92ebd669"
+  en: "c8e19fd60dc19c62"
+  zh: "0e7158eb62455d36"
   rules: [PUN-101, PUN-102, PUN-103, PUN-104, PUN-105, PUN-106, PUN-107, PUN-108, PUN-109, PUN-110, PUN-111]
 /technical-writing-guide/10-numbers:
-  en: "6253deeabd191a3a"
-  zh: "fe2fbf79386b28d2"
+  en: "78a7a6c0a89d8b31"
+  zh: "d527bbfda3a2d1d5"
   rules: [NUM-001, NUM-002, NUM-003, NUM-004, NUM-005, NUM-006, NUM-007]
 /technical-writing-guide/11-english-and-translation:
   en: "4b6ddb2e03017a27"

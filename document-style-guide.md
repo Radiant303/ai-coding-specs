@@ -86,7 +86,7 @@ Where a rule allows multiple forms, you SHOULD follow the document's existing co
 
 `AI-104` Keep examples short, accurate, and consistent with the text. You MUST test commands or code before claiming they work. If you cannot test them, you MUST disclose the limitation.
 
-`AI-105` When revising content, you MUST preserve valid information, user edits, and necessary technical terms. Keep the meaning intact when editing for style.
+`AI-105` When revising content, you MUST preserve valid information, user edits, and necessary technical terms. If a rule about sentence structure, length, or typography would change the technical meaning, you MUST preserve the original meaning.
 
 `AI-106` Before delivery, you MUST complete the checks in section 13 and address any findings. Report individual checks only if the user asks.
 
@@ -152,7 +152,7 @@ Where a rule allows multiple forms, you SHOULD follow the document's existing co
 
 `PAR-002` The topic sentence SHOULD come first. The rest of the paragraph should develop that idea.
 
-`PAR-003` Paragraphs MUST fit within 7 lines in the target layout and SHOULD stay within 4.
+`PAR-003` In a fixed layout, paragraphs MUST fit within 7 lines and SHOULD stay within 4. These line limits do not apply when text reflows with the window width.
 
 `PAR-004` You MUST separate ordinary paragraphs with one blank line. Start each paragraph without indentation or leading whitespace. Preserve indentation for lists, code blocks, and syntax that requires it.
 
@@ -168,17 +168,17 @@ Where a rule allows multiple forms, you SHOULD follow the document's existing co
 | --- | --- |
 | 21～29 | Acceptable |
 | 30～40 | Acceptable only when the meaning is clear |
-| Over 40 | You MUST split or rewrite the text |
+| Over 40 | You MUST split or rewrite the text unless the meaning is clear and splitting would distort it |
 
-`TXT-002` A sentence joined by commas MUST fit within both 100 characters and 3 lines of body text.
+`TXT-002` A sentence joined by commas MUST stay within 100 characters. In a fixed layout, it MUST also fit within 3 lines of body text.
 
-Count characters in rendered prose and lines in the target layout. Exclude code and URLs from the character count.
+Count characters in rendered prose, excluding code and URLs. Count lines only in the final fixed layout.
 
 ### 7.2 Sentence style
 
 `TXT-101` You SHOULD use simple and compound sentences. Avoid deeply nested clauses.
 
-`TXT-102` You SHOULD express ideas affirmatively and MUST NOT use double negatives.
+`TXT-102` You SHOULD use affirmative phrasing. When it conveys the original meaning clearly and accurately, you MUST NOT use a double negative. This guide also treats sentences that negate both a condition and its consequence as double negatives.
 
 ```text
 错误：没有删除权限的用户，不能删除此文件。
@@ -324,7 +324,7 @@ Use ASCII commas between items in a complete English sentence.
 
 `PUN-110` A Chinese dash MUST span 2 Chinese characters and take the form `——`. Omit surrounding spaces by default. If the project calls for spacing, use one ASCII space on each side. Be consistent throughout the document.
 
-`PUN-111` You MUST use the ASCII hyphen `-` in compounds formed from two nouns and in figure and table numbers, as in 氧化-还原反应 and 图 1-1. For numeric ranges, apply `NUM-004`.
+`PUN-111` Follow the established spelling of compound terms. When a term calls for a hyphen, as in 客户端-服务器模型, you MUST use the ASCII hyphen `-`. Leave terms such as 用户权限 unhyphenated. You MUST also use `-` to separate the parts of figure and table numbers, as in 图 1-1 and 表 2-3. For numeric ranges, apply `NUM-004`.
 
 ## 10. Numbers
 
@@ -355,9 +355,9 @@ English currency names SHOULD follow ISO 4217.
 正确：-20 °C～-10 °C
 ```
 
-`NUM-005` You MUST use 增加了 for the size of an increase and MUST use 增加到 for the resulting value.
+`NUM-005` When describing an increase, you MUST make clear whether a number gives the amount of the increase or the resulting value. For example, 容量增加了 2 GB gives the increase and 容量增至 8 GB gives the resulting capacity.
 
-`NUM-006` You MUST use 降低了 for the size of a decrease and MUST use 降低到 for the resulting value.
+`NUM-006` When describing a decrease, you MUST make clear whether a number gives the amount of the decrease or the resulting value. For example, 延迟降低了 20 ms gives the decrease and 延迟降至 80 ms gives the resulting latency.
 
 `NUM-007` You MUST NOT describe a decrease as 降低 N 倍 or 减少 N 倍. Use a percentage or an exact ratio.
 
