@@ -1,38 +1,31 @@
 # 核对中英文版后，运行 `python scripts/check_i18n.py --write code-style-guide.md` 更新记录。
 /code-and-comment-style-guide:
-  en: "028251ff818271d7"
-  zh: "b1ea3ef56dca7608"
+  en: "1f5eebf53c9644cb"
+  zh: "62d9670eaeacbca1"
 /code-and-comment-style-guide/1-principles:
-  en: "bbaa07b4661d0612"
-  zh: "9f8c4aa228e0e9fe"
+  en: "e741678998d28460"
+  zh: "bad80731169a8c34"
   rules: [CODE-001, READ-001, CODE-002, CODE-003, CODE-004, CODE-005]
-/code-and-comment-style-guide/2-code-readability-principles:
-  en: "1e8ec23764a6884e"
-  zh: "f5867e55d34d8ed2"
+/code-and-comment-style-guide/2-readability:
+  en: "71efd5e76e975e90"
+  zh: "e9c6b2c742d0779a"
   rules: [READ-002, READ-003, READ-004, READ-005, READ-006, READ-007, READ-008, READ-009, READ-010, READ-011, READ-012, READ-013, READ-014, READ-015, READ-016, READ-017, READ-018]
 /code-and-comment-style-guide/3-naming:
-  en: "bb2958b0e2a61830"
-  zh: "8649e35527c92718"
-/code-and-comment-style-guide/3-naming/3-1-choosing-words:
-  en: "f181ac0acfd09f28"
-  zh: "cee8520a762c9bf2"
-  rules: [NAME-001, NAME-002, NAME-003, NAME-004]
-/code-and-comment-style-guide/3-naming/3-2-naming-conventions:
-  en: "6c20c9a8b74bb65e"
-  zh: "fb7b92d33cecc823"
-  rules: [NAME-005, NAME-006, NAME-007]
-/code-and-comment-style-guide/4-code-expressions:
-  en: "a96de004de6faeb2"
-  zh: "346f6605e0c8984b"
+  en: "2c1069222d57e3e9"
+  zh: "e6d4a7822acd6012"
+  rules: [NAME-001, NAME-002, NAME-003, NAME-004, NAME-005, NAME-006, NAME-007]
+/code-and-comment-style-guide/4-expressions:
+  en: "68454e587b8a0a3f"
+  zh: "264632d94932f5ac"
   rules: [EXPR-001, EXPR-002, EXPR-003, EXPR-004, EXPR-005]
 /code-and-comment-style-guide/5-formatting:
-  en: "969915da6bd3cb50"
-  zh: "50d7f05e80ae41b4"
+  en: "9b1b244e47e9e92d"
+  zh: "43cc733b37e73aba"
   rules: [FMT-001, FMT-002]
 /code-and-comment-style-guide/6-comments-and-docstrings:
-  en: "80c150a8d2ff493e"
-  zh: "c1ac59087b9dbee1"
+  en: "8b579ca31c259245"
+  zh: "6126f735d113b325"
   rules: [CMT-001, CMT-002, CMT-003, CMT-004, CMT-005, CMT-006, CMT-007, CMT-008]
 /code-and-comment-style-guide/7-final-review:
-  en: "cf1768e37ae5462e"
-  zh: "0e41a59dc9cc2819"
+  en: "f1836ce0648fda48"
+  zh: "d6cf26ced498d9c2"

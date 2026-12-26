@@ -10,7 +10,7 @@ English | [中文](document-style-guide.zh.md)
 
 ## 1. Purpose
 
-Use this guide to write, revise, and review technical documentation, comments, and docstrings in Chinese.
+Use this guide to write, edit, and review Chinese technical documents, comments, and docstrings.
 
 Adapted from [Chinese technical writing guidelines](https://github.com/ruanyf/document-style-guide).
 
@@ -18,165 +18,75 @@ Adapted from [Chinese technical writing guidelines](https://github.com/ruanyf/do
 
 ### 2.1 Requirement levels
 
-Apply the precedence rules in section 2.2, then determine scope and exemptions under section 3. These levels apply to the remaining rules.
+Apply section 2.2, then section 3, before interpreting these levels.
 
-- **MUST** means required.
-- **MUST NOT** means prohibited.
-- **SHOULD** means follow by default unless there is a good reason to deviate.
-- **SHOULD NOT** means avoid by default unless there is a good reason for an exception.
+- **MUST** means required. **MUST NOT** means prohibited.
+- **SHOULD** means follow by default. **SHOULD NOT** means avoid by default. Both allow exceptions for good reasons.
 - **MAY** means optional.
 
-Rule IDs are stable. Cite them in review comments, for example, “violates `SPC-001`”. Never reuse the ID of a deleted rule.
+Cite stable rule IDs in reviews. Never reuse deleted IDs.
 
 ### 2.2 Precedence
 
-`GEN-001` Resolve conflicts in descending order of priority.
+`GEN-001` In conflicts, follow explicit user requirements for this task, then stated project conventions and toolchain constraints, then this guide.
 
-1. The user's explicit requirements for the current task.
-2. The target project's stated conventions and toolchain constraints.
-3. This guide.
-
-`GEN-002` Within this guide, specific rules override general ones. Official names, interface definitions, and tool syntax take precedence over typography.
+`GEN-002` Specific rules override general ones. Official names, interface definitions, and tool syntax override typography.
 
 ### 2.3 Defaults
 
-Where a rule allows multiple forms, you SHOULD follow the document's existing consistent usage. Otherwise, you SHOULD use these defaults in new or changed content.
-
-| Context | Default | Rule |
-| --- | --- | --- |
-| Four-digit numbers | Omit the thousands separator | `NUM-002` |
-| Numeric ranges | Join the endpoints with `～` | `NUM-004` |
-| Dashes | Omit surrounding spaces | `PUN-110` |
+Where alternatives exist, you SHOULD follow consistent usage in the document. Otherwise, you SHOULD leave four-digit numbers ungrouped, join ranges with `～`, and omit spaces around dashes.
 
 ## 3. Scope and exemptions
 
-### 3.1 Scope
+`AI-001` You MUST apply this guide to new or edited Chinese technical documents, READMEs, tutorials, interface documentation, comments, and docstrings in any format, including chat.
 
-`AI-001` You MUST apply this guide when adding or editing the following content.
+`AI-002` Rules cover English terms and numbers within Chinese prose. English sentences follow project conventions, defaulting to `PUN-001` and `PUN-103` for punctuation.
 
-- Technical documents, READMEs, tutorials, and interface documentation in Markdown or other formats.
-- Chinese comments and docstrings in code, as defined in `AI-005`.
-- Any of the above delivered directly in a conversation.
+`AI-003` Reviews and edits MUST stay within the task. Do not reformat entire files just for consistency.
 
-`AI-002` This guide covers Chinese prose, including English terms and numbers within Chinese sentences. For complete English sentences, follow the project's English conventions. If the project has no rules for English punctuation, apply `PUN-001` and `PUN-103`.
+`AI-004` Formatting MUST preserve the syntax or original form of the following.
 
-`AI-003` When editing existing files, you MUST limit review and changes to the task. Avoid reformatting entire files for consistency.
+- Code, including inline code and fenced blocks, commands, configuration, paths, filenames, URLs.
+- Identifiers, parameters, types, versions, protocol fields, signatures.
+- Logs, error messages, verbatim output and quotations, machine-readable data, required tool markup.
 
-### 3.2 Exemptions
+`AI-005` Exempt only those spans. Chinese prose in comments and docstrings (even inside code blocks) and explanations outside blocks MUST follow this guide.
 
-`AI-004` When applying Chinese typography, you MUST preserve the syntax or original form of the following material. Apply `AI-005` to comments and docstrings.
-
-- Code, commands, configuration, paths, filenames, and URLs.
-- Identifiers, parameters, types, versions, protocol fields, and interface signatures.
-- Logs, error messages, and output that must remain verbatim.
-- Inline code, code blocks, machine-readable data, and verbatim external quotations.
-- Markup required by formatters or documentation generators.
-
-`AI-005` Exemptions apply only to the relevant spans. Chinese prose in new or edited comments and docstrings MUST follow this guide. Preserve syntax and technical identifiers under `AI-004`. Chinese explanations outside code blocks also follow this guide.
-
-`AI-006` When editing only documentation, comments, or docstrings, you MUST NOT change executable behavior. If the description conflicts with the code, correct the description or report the discrepancy as the task requires.
+`AI-006` Edits limited to documents, comments, or docstrings MUST NOT change executable behavior. Correct or report discrepancies with code as requested.
 
 ## 4. Workflow
 
-`AI-101` Before writing, identify the readers, deliverable, project conventions, and exempt spans. Then select the applicable rules.
+`AI-101` Identify readers, deliverable, project conventions, and exempt spans before selecting rules.
 
-`AI-102` You MUST base claims about code behavior, commands, parameters, configuration, and versions on project code, observed results, or reliable sources. Never invent facts.
+`AI-102` Technical claims MUST rest on project code, observed results, or reliable sources. Never invent facts.
 
-`AI-103` You MUST identify any facts you could not verify. Keep conjecture distinct from fact.
+`AI-103` You MUST flag unverified claims and distinguish conjecture from fact.
 
-`AI-104` Keep examples short, accurate, and consistent with the text. You MUST test commands or code before claiming they work. If you cannot test them, you MUST disclose the limitation.
+`AI-104` Keep examples brief, accurate, and consistent. You MUST test code and commands before claiming they work. If testing is impossible, you MUST disclose the limitation.
 
-`AI-105` When revising content, you MUST preserve valid information, user edits, and necessary technical terms. If a rule about sentence structure, length, or typography would change the technical meaning, you MUST preserve the original meaning.
+`AI-105` Edits MUST preserve valid information, user changes, and necessary terms. Technical meaning MUST take precedence over phrasing, length, and typography.
 
-`AI-106` Before delivery, you MUST complete the checks in section 13 and address any findings. Report individual checks only if the user asks.
+`AI-106` Before delivery, you MUST run the checks in section 9 and address findings. Report individual checks only on request.
 
-## 5. Document structure and filenames
+## 5. Paragraphs
 
-### 5.1 Headings
+`PAR-001` Each paragraph MUST cover one topic.
 
-`DOC-001` You MUST limit headings to the 4 levels shown below. Level 1 is the document title. Each subsequent level introduces a subsection. Do not use levels 5 or deeper.
+`PAR-002` You SHOULD open with the topic sentence, then develop its idea.
 
-```markdown
-# 文章标题
+`PAR-003` In fixed layouts only, paragraphs MUST fit within 7 lines and SHOULD stay within 4.
 
-## 主要部分
+`PAR-004` Ordinary paragraphs MUST start flush left with one blank line between them. Preserve indentation for lists, code, and syntax.
 
-### 下级主题
+`PAR-005` Tone SHOULD be calm and affirmative. Avoid exclamations.
 
-#### 具体方面
-```
+## 6. Sentences and wording
 
-`DOC-002` You MUST NOT skip heading levels. For example, a level 3 heading cannot be a direct child of a level 1 heading.
+`TXT-001` Unpunctuated sentences and comma-separated clauses SHOULD stay within 20 characters. Allow 21–29, and 30–40 only if clear. Above 40, you MUST split or rewrite unless the meaning is clear and splitting would distort it.
 
-`DOC-003` A heading with subheadings SHOULD have at least 2. Merge a lone subheading into its parent.
+`TXT-002` Sentences joined by commas MUST stay within 100 characters. In the final fixed layout, they MUST fit within 3 lines. Count rendered characters excluding code and URLs.
 
-`DOC-004` A subheading SHOULD NOT repeat its parent's title.
-
-`DOC-005` You SHOULD use level 4 headings sparingly. Prefer lists for short parallel items under a level 3 heading.
-
-### 5.2 Manuals
-
-`DOC-101` A complete software manual MUST include the required modules in the table. Include optional modules as needed. Short documents are exempt.
-
-| Module | Requirement | Content |
-| --- | --- | --- |
-| Introduction | Required | Overview of the product and documentation |
-| Quick start | Optional | Shortest route to basic use |
-| Getting started | Required | Beginner tutorials |
-| Environment setup | Required | Prerequisites |
-| Installation | Optional | Installation instructions |
-| Configuration | Required | Configuration instructions |
-| Advanced topics | Optional | Intermediate and advanced usage or development |
-| Interface reference | Optional | Details of each interface |
-| FAQ | Optional | Frequently asked questions and answers |
-| Appendices | Optional | Glossary, best practices, troubleshooting, release notes, and feedback channels |
-
-### 5.3 Filenames
-
-`DOC-201` New document filenames MUST use half-width characters. Exclude spaces, full-width characters, and Chinese characters.
-
-`DOC-202` Filenames SHOULD use lowercase English letters. Separate words with an ASCII hyphen `-`.
-
-`DOC-203` Conventional names such as `README.md`, `LICENSE`, `AGENTS.md`, and `SPEC.md` MAY use uppercase letters.
-
-```text
-错误：名词 解释.md
-正确：glossary.md
-不佳：advanced_usage.md
-正确：advanced-usage.md
-```
-
-## 6. Paragraphs
-
-`PAR-001` Each paragraph MUST cover a single topic.
-
-`PAR-002` The topic sentence SHOULD come first. The rest of the paragraph should develop that idea.
-
-`PAR-003` In a fixed layout, paragraphs MUST fit within 7 lines and SHOULD stay within 4. These line limits do not apply when text reflows with the window width.
-
-`PAR-004` You MUST separate ordinary paragraphs with one blank line. Start each paragraph without indentation or leading whitespace. Preserve indentation for lists, code blocks, and syntax that requires it.
-
-`PAR-005` Paragraphs SHOULD use a calm, affirmative tone. Avoid exclamations.
-
-## 7. Sentences and wording
-
-### 7.1 Sentence length
-
-`TXT-001` Unpunctuated sentences and clauses separated by commas SHOULD stay within 20 characters. Apply the following limits to longer passages.
-
-| Characters | Action |
-| --- | --- |
-| 21～29 | Acceptable |
-| 30～40 | Acceptable only when the meaning is clear |
-| Over 40 | You MUST split or rewrite the text unless the meaning is clear and splitting would distort it |
-
-`TXT-002` A sentence joined by commas MUST stay within 100 characters. In a fixed layout, it MUST also fit within 3 lines of body text.
-
-Count characters in rendered prose, excluding code and URLs. Count lines only in the final fixed layout.
-
-### 7.2 Sentence style
-
-`TXT-101` You SHOULD use simple and compound sentences. Avoid deeply nested clauses.
+`TXT-101` You SHOULD use simple or compound sentences. Avoid deep nesting.
 
 `TXT-102` You SHOULD use affirmative phrasing. When it conveys the original meaning clearly and accurately, you MUST NOT use a double negative. This guide also treats sentences that negate both a condition and its consequence as double negatives.
 
@@ -185,222 +95,153 @@ Count characters in rendered prose, excluding code and URLs. Count lines only in
 正确：用户必须拥有删除权限，才能删除此文件。
 ```
 
-`TXT-103` You SHOULD use the active voice. Avoid unnecessary passive constructions.
+`TXT-103` You SHOULD prefer active voice.
 
-`TXT-104` You MUST use standard, familiar modern Chinese. Avoid slang, obscure words, invented terms, and unnecessary classical expressions.
+`TXT-104` You MUST use standard, familiar modern Chinese. Avoid slang, obscure or invented terms, and needless classical expressions.
 
-`TXT-105` You MUST distinguish 的, 地, and 得. Use 的 after an adjective modifying a noun, 地 after an adverb modifying a verb, and 得 after a verb introducing a complement.
+`TXT-105` You MUST distinguish adjective + 的 + noun, adverb + 地 + verb, and verb + 得 + complement.
 
-`TXT-106` Pronouns such as 其, 该, 此, and 这 MUST have a single clear referent. Repeat the noun when the reference could be ambiguous.
+`TXT-106` Pronouns MUST refer unambiguously to one thing. Repeat nouns as needed.
 
-`TXT-107` You SHOULD avoid stacking modifiers before a noun. Move conditions and explanations into separate sentences.
+`TXT-107` You SHOULD avoid stacked modifiers. State conditions and explanations separately.
 
-`TXT-108` You MUST use one consistent name for each concept throughout a document. Once you define an abbreviation, refer to the concept by its name or abbreviation. Avoid references that require inference.
+`TXT-108` Each concept MUST have one consistent name per document. Use that name or its defined abbreviation directly.
 
-```text
-错误：入口文件、加载入口和索引文件交替指代 AGENTS.md。
-正确：全文统一使用 AGENTS.md。
-```
+`TXT-109` You SHOULD explain each point fully once and refer back elsewhere. Where readers decide or act, you MAY briefly repeat necessary conditions, limits, or consequences.
 
-`TXT-109` You SHOULD explain each point fully in one place and refer to it elsewhere. Where readers need to make a decision or take action, you MAY briefly restate essential conditions, limits, or consequences so readers can proceed without looking them up.
+For example, state the limit at submission and link to retry details.
 
 ```text
-不佳：分批提交订单时，请查阅第 3 节中的数量限制和重试方法。
-推荐：分批提交订单时，每批最多 50 笔。超过上限时，整批提交失败。重试方法见第 3 节。
+每批最多提交 50 笔订单。超限时整批提交失败。重试方法见第 3 节。
 ```
 
-`TXT-110` When describing information categories and the files or sections that contain them, you MUST state which content belongs where.
+`TXT-110` You MUST explicitly map each information category to its file or section when describing both.
 
-```text
-正确：代码与注释规则位于 code-style-guide.md，中文文档规则位于 document-style-guide.md。
-```
+`TXT-111` Descriptions of priority or conflict resolution MUST identify competing requirements, deciding conditions, and priority order.
 
-`TXT-111` When describing priority or conflict resolution, you MUST name both sides, the condition for deciding, and the order of precedence. Make clear which requirement takes priority over which.
+## 7. Spacing
 
-```text
-错误：用户要求和目标项目已有约定优先。
-正确：规则冲突时，先执行当前任务的明确要求，再执行项目已有规范，最后执行本规范。
-```
+`SPC-001` One ASCII space MUST separate Chinese characters from half-width English words or abbreviations, as in 启动 Windows 系统.
 
-### 7.3 Instructions
+`SPC-002` Half-width numbers and percentages MUST follow the same rule. Attach % to the number.
 
-Keep the stage, action, and object clear together so readers can follow each step without switching context.
+`SPC-003` Numbers and unit symbols MUST have one ASCII space between them, as in 20 °C. For %, see `SPC-002`.
 
-`TXT-201` Instructions MUST state when or under what conditions to act. Avoid vague conditions such as “in actual use”.
+`SPC-004` Full-width punctuation MUST NOT have spaces next to half-width English, digits, or %. For dashes, see `PUN-110`.
 
-`TXT-202` You MUST use consistent action terms throughout a procedure. Before introducing a new action, identify the actor, timing, and relationship to existing actions.
+## 8. Punctuation
 
-`TXT-203` When a count, range, or complete list already defines the scope, you MUST NOT add unrelated exclusions for emphasis. Explain the reason for any necessary exclusion.
+`PUN-001` Chinese sentences MUST use full-width punctuation. For half-width exceptions see `PUN-107` (times), `PUN-111` (hyphens), section 12 (numbers), and `ENG-002` (abbreviations). English sentences use half-width punctuation.
 
-`TXT-204` You MUST make steps, filenames, parameters, and other objects easy to scan. Use lists for multiple items and inline code for technical identifiers. Avoid runs of unformatted lines.
+`PUN-002` After a manual break, lines MUST NOT start with any of `。？！，、；：`.
 
-```text
-错误：实际使用时，只将以下 3 个文件复制到目标项目根目录：
-AGENTS.md
-code-style-guide.md
-document-style-guide.md
-无需复制或加载 README.md。
-```
+`PUN-003` Headings MUST NOT end in any of `。，、；：`. Allow question, exclamation, quotation, and title marks or parentheses.
 
-```markdown
-正确：如果目标项目根目录中没有 `AGENTS.md`，将以下文件复制到该目录：
+`PUN-101` Body statements and commands MUST end in `。` after any closing parenthesis. Use `？` for questions and `！` for exclamations.
 
-- `AGENTS.md`
-- `code-style-guide.md`
-- `document-style-guide.md`
-```
+`PUN-102` Use `，` for pauses. You SHOULD avoid comma chains. Split sentences or use `；` where appropriate.
 
-`TXT-205` You MUST put prerequisites that affect safety or branch selection before the corresponding action. Where a procedure branches, state the condition before each action.
-
-Instructions SHOULD explain what the content is, how to integrate it, and how it takes effect, in that order. General precedence and activation rules can follow the setup steps to keep the instructions focused on the current stage.
-
-## 8. Spacing
-
-`SPC-001` You MUST put one ASCII space between a Chinese character and an English word or abbreviation in half-width characters.
-
-```text
-错误：本文介绍如何快速启动Windows系统。
-正确：本文介绍如何快速启动 Windows 系统。
-```
-
-`SPC-002` You MUST put one ASCII space between a Chinese character and a half-width Arabic numeral. Apply the same rule to percentages. Keep the percent sign next to the number.
-
-```text
-正确：2011 年 5 月 15 日，我订购了 5 台笔记本电脑。
-正确：今年我国经济增长率为 6.5%。
-```
-
-`SPC-003` You MUST put one ASCII space between a number and a unit symbol such as `GB`, `h`, or `°C`. For percent signs, apply `SPC-002`.
-
-```text
-正确：16 GB
-正确：1 h = 60 min = 3600 s
-正确：20 °C
-```
-
-`SPC-004` You MUST NOT insert spaces between full-width punctuation and adjacent half-width English text, Arabic numerals, or percent signs. For spacing around dashes, apply `PUN-110`.
-
-```text
-错误：他的电脑是 MacBook Air 。
-正确：他的电脑是 MacBook Air。
-```
-
-## 9. Punctuation
-
-### 9.1 General rules
-
-`PUN-001` Chinese sentences MUST use full-width punctuation. For half-width symbols in times, hyphenated terms, numbers, and foreign abbreviations, see `PUN-107`, `PUN-111`, section 10, and `ENG-002`, respectively. Use half-width English punctuation in complete English sentences.
-
-`PUN-002` When inserting manual line breaks, you MUST NOT start a line with a period, question mark, exclamation mark, comma, enumeration comma, semicolon, or colon.
-
-`PUN-003` Headings MUST NOT end with a period, comma, enumeration comma, semicolon, or colon. Question marks, exclamation marks, quotation marks, parentheses, and title marks are allowed.
-
-### 9.2 Specific marks
-
-`PUN-101` Statements and commands in Chinese body text MUST end with a full-width period `。`. If a final parenthesis adds a note, place the period after the closing parenthesis. End questions with `？` and exclamations with `！`. For headings, see `PUN-003`.
-
-```text
-错误：关于文件的输出，请参照第 1.3 节（见第 26 页。）
-正确：关于文件的输出，请参照第 1.3 节（见第 26 页）。
-```
-
-`PUN-102` A comma `，` marks a normal pause within a sentence. You SHOULD avoid long chains of clauses joined by commas. Use periods or semicolons where the meaning warrants them.
-
-`PUN-103` When punctuation separates parallel terms in a Chinese sentence, you MUST use the enumeration comma `、`, even for English terms. You SHOULD introduce the final item with 和. Omit the enumeration comma where a conjunction such as 和 or 或 already joins the terms.
-
-```text
-错误：我最欣赏的科技公司有 Google, Facebook, 腾讯, 阿里和百度等。
-正确：我最欣赏的科技公司有 Google、Facebook、腾讯、阿里和百度等。
-```
-
-Use ASCII commas between items in a complete English sentence.
+`PUN-103` In Chinese sentences, punctuation separating parallel terms (even English ones) MUST be `、`. You SHOULD use 和 before the last item. Omit `、` at conjunctions, as in Python、Go 和 Rust. English sentences use ASCII commas.
 
 `PUN-104` A semicolon `；` marks a pause between parallel clauses in a compound sentence.
 
-`PUN-105` Chinese quotations MUST use full-width double quotation marks `“ ”`. Use full-width single quotation marks `‘ ’` for a quotation inside another quotation.
+`PUN-105` Quotations MUST use `“ ”` with `‘ ’` inside.
 
-`PUN-106` Parenthetical notes MUST use full-width parentheses `（）` without surrounding spaces.
+`PUN-106` Parenthetical notes MUST use `（）` without surrounding spaces.
 
-`PUN-107` A colon introducing an explanation MUST be full-width `：`. Use an ASCII colon in times such as `8:00`.
+`PUN-107` Colons introducing explanations MUST use `：`. Times use ASCII colons, as in `8:00`.
 
-`PUN-108` A Chinese ellipsis MUST take the form `⋯⋯`. Never use `。。。` or `...` or combine the ellipsis with 等.
+`PUN-108` Ellipses MUST use `⋯⋯`. Never use `。。。` or `...` or combine ellipses with 等.
 
-`PUN-109` You SHOULD avoid exclamation marks and MUST NOT repeat them in either full-width or half-width form.
+`PUN-109` You SHOULD avoid exclamation marks and MUST NOT repeat `！` or `!`.
 
-`PUN-110` A Chinese dash MUST span 2 Chinese characters and take the form `——`. Omit surrounding spaces by default. If the project calls for spacing, use one ASCII space on each side. Be consistent throughout the document.
+`PUN-110` Dashes MUST span two Chinese characters (`——`). Use consistent spacing. If the project requires spaces, use one ASCII space per side.
 
-`PUN-111` Follow the established spelling of compound terms. When a term calls for a hyphen, as in 客户端-服务器模型, you MUST use the ASCII hyphen `-`. Leave terms such as 用户权限 unhyphenated. You MUST also use `-` to separate the parts of figure and table numbers, as in 图 1-1 and 表 2-3. For numeric ranges, apply `NUM-004`.
+`PUN-111` Conventionally hyphenated terms MUST use ASCII `-`. Leave others intact. Figure and table number parts MUST use `-`, as in 图 1-1. For ranges see `NUM-004`.
 
-## 10. Numbers
+## 9. Final review
 
-`NUM-001` Arabic numerals MUST use half-width digits. Full-width digits are prohibited.
+You MUST check new or changed content in order.
 
-`NUM-002` When the integer part has 5 or more digits, you MUST use ASCII commas as thousands separators. Omit them by default for 4 digits. Leave years and identifiers ungrouped. Preserve versions and numbers in code under `AI-004`.
+1. Check scope, exempt spans, and unchanged behavior under `AI-006`.
+2. Verify claims and examples, disclose limits, and credit sources (section 14).
+3. Check heading levels, paragraph focus, and filenames.
+4. Review length, negatives, passive voice, and ambiguous pronouns.
+5. Check timing, consistent action terms, justified exclusions, and scannability. Put prerequisites first.
+6. Check names, references, and mappings. Keep essential reminders without redundancy.
+7. Check spacing, punctuation, numbers, and English conventions.
+8. Check consistency and resolve conflicts under section 2.2.
 
-```text
-正确：1000
-正确：10,000
-正确：1,258,000
-```
+Fix MUST and MUST NOT violations before delivery. For overrides under `GEN-001`, you SHOULD cite the affected rule ID and explain why.
 
-`NUM-003` Monetary amounts MUST use Arabic numerals. Place the currency symbol before the number or the Chinese currency name after it.
+## 10. Document structure and filenames
 
-```text
-正确：$1000
-正确：1000 美元
-```
+`DOC-001` Headings MUST use levels 1–4. Reserve level 1 for the document title and use deeper levels for subsections.
 
-English currency names SHOULD follow ISO 4217.
+`DOC-002` You MUST NOT skip heading levels.
 
-`NUM-004` Use the full-width wave dash `～` for ranges by default. A single dash `—` or 至 is also acceptable. You SHOULD use the same form throughout a document. If a range has a unit or percent sign, you SHOULD include it at both ends.
+`DOC-003` A heading with subheadings SHOULD have at least two. Merge a lone subheading into its parent.
 
-```text
-正确：132 kg～234 kg
-正确：67%～89%
-正确：-20 °C～-10 °C
-```
+`DOC-004` Subheadings SHOULD NOT repeat their parent's title.
 
-`NUM-005` When describing an increase, you MUST make clear whether a number gives the amount of the increase or the resulting value. For example, 容量增加了 2 GB gives the increase and 容量增至 8 GB gives the resulting capacity.
+`DOC-005` You SHOULD use level 4 sparingly. Prefer lists for short parallel items under level 3.
 
-`NUM-006` When describing a decrease, you MUST make clear whether a number gives the amount of the decrease or the resulting value. For example, 延迟降低了 20 ms gives the decrease and 延迟降至 80 ms gives the resulting latency.
+`DOC-101` Complete software manuals MUST include a product and documentation overview, beginner tutorials, environment prerequisites, and configuration instructions. Quick start, installation, advanced topics, interface reference, FAQ, and appendices are optional. Short documents are exempt.
 
-`NUM-007` You MUST NOT describe a decrease as 降低 N 倍 or 减少 N 倍. Use a percentage or an exact ratio.
+`DOC-201` New document filenames MUST use half-width characters without spaces or Chinese characters.
 
-## 11. English and translation
+`DOC-202` Filenames SHOULD use lowercase English letters. Separate words with ASCII hyphens `-`, as in `advanced-usage.md`.
 
-`ENG-001` When translating English plurals into Chinese, you SHOULD use the usual singular concept. Omit plural markers that add no meaning.
+`DOC-203` Conventional names such as `README.md`, `LICENSE`, `AGENTS.md`, and `SPEC.md` MAY use uppercase.
 
-`ENG-002` Foreign abbreviations MAY use ASCII periods `.`, as in `U.S.A.` and `Inc.`. Preserve official spellings under `GEN-002`.
+## 11. Instructions
 
-`ENG-003` When translating into Chinese, you MUST replace English ellipses with Chinese ones. You MUST enclose book and film titles in `《》`.
+Keep the stage, action, and object together.
 
-`ENG-004` You MAY use English terms and foreign abbreviations familiar to your readers without explanation. If readers may be unfamiliar with an English term, you SHOULD give a Chinese explanation in parentheses at first use. When a foreign abbreviation needs a definition, you MUST give its full English name and Chinese name at first use. You MAY use the abbreviation alone thereafter.
+`TXT-201` Instructions MUST specify when or under what conditions to act. Avoid vague timing.
 
-```text
-IOC（International Olympic Committee，国际奥林匹克委员会）
-```
+`TXT-202` Action terms MUST stay consistent throughout a procedure. Before introducing a new action, explain who acts, when, and how it relates to previous actions.
 
-`ENG-005` You SHOULD preserve official spelling and capitalization for proper names. Common terms SHOULD use lowercase. Avoid capitalizing each word simply because it is English.
+`TXT-203` Once a count, range, or complete list defines the scope, you MUST NOT add unrelated exclusions for emphasis. Explain necessary exclusions.
 
-## 12. Attribution and sources
+`TXT-204` Steps, filenames, parameters, and other objects MUST be easy to scan. Use lists for multiple items and inline code for identifiers. Avoid runs of plain lines.
 
-`REF-001` You MUST credit third-party content. You MUST cite external images directly below the image or at the end of the document. For existing quotations or images with uncertain sources, apply `REF-003`.
+`TXT-205` Safety and branching prerequisites MUST precede the action. State each branch condition first.
 
-`REF-002` When reproducing a work in full, you MUST prominently credit the author and source at the beginning and link to the original.
+Instructions SHOULD explain what the content is, how to integrate it, and how it takes effect, in order. General precedence and activation rules can follow setup.
 
-`REF-003` You MUST NOT invent authors, sources, quotations, or links. If you cannot verify the source of an existing quotation or image, you MUST retain known information and label it “来源未核实”. This exception excludes new citations and full reproductions.
+## 12. Numbers
 
-## 13. Final review
+`NUM-001` Arabic numerals MUST use half-width digits.
 
-You MUST check new or changed content in this order.
+`NUM-002` Integer parts of 5 or more digits MUST use ASCII commas to group thousands. Four digits default to no grouping. Never group years or identifiers. Preserve versions and code under `AI-004`.
 
-1. **Scope** — Stay within the task. Preserve exempt spans when formatting. For edits limited to documentation, comments, or docstrings, verify that executable behavior is unchanged.
-2. **Facts** — Verify technical claims and examples, disclose verification limits, and credit sources under section 12.
-3. **Structure** — Check heading levels, paragraph focus, and filenames.
-4. **Wording** — Review long sentences, negative phrasing, passive voice, and ambiguous pronouns.
-5. **Instructions** — Specify stages, keep action terms consistent, remove redundant exclusions, make objects easy to scan, and put prerequisites first.
-6. **Organization** — Use consistent names and direct references. Map each category to its file or section. Remove redundant explanations while keeping details readers need to decide or act.
-7. **Formatting** — Check spacing around English text and numbers, punctuation, numeric formats, and English conventions.
-8. **Consistency** — Use consistent forms for similar new or edited content. Resolve conflicts under section 2.2.
+`NUM-003` Money MUST use Arabic numerals. Put the currency symbol before the amount or the Chinese currency name after it. English currency names SHOULD follow ISO 4217.
 
-Correct violations of MUST and MUST NOT rules before delivery. When a higher-priority requirement overrides this guide under `GEN-001`, you SHOULD cite the affected rule ID and explain why.
+`NUM-004` Ranges default to `～`. Alternatives are `—` and 至. You SHOULD use one form consistently and SHOULD repeat units or percent signs at both ends, as in 67%～89%.
+
+`NUM-005` You MUST distinguish the increase (增加了 2 GB) from the result (增至 8 GB).
+
+`NUM-006` You MUST distinguish the decrease (降低了 20 ms) from the result (降至 80 ms).
+
+`NUM-007` You MUST NOT use 降低 N 倍 or 减少 N 倍. Give a percentage or exact ratio.
+
+## 13. English and translation
+
+`ENG-001` English plurals SHOULD use the usual singular form in Chinese when marking plurality adds nothing.
+
+`ENG-002` Foreign abbreviations MAY use ASCII periods, as in `U.S.A.`. Preserve official spellings under `GEN-002`.
+
+`ENG-003` Chinese translations MUST replace English ellipses with Chinese ones and MUST enclose book and film titles in `《》`.
+
+`ENG-004` Terms and abbreviations familiar to readers MAY go unexplained. At first use, you SHOULD give a Chinese gloss in parentheses for potentially unfamiliar English terms. For abbreviations needing definition, you MUST give the full English name and Chinese name at first use. You MAY then use the abbreviation alone.
+
+`ENG-005` Proper names SHOULD retain official spelling and case. Common terms SHOULD use lowercase. Do not capitalize every word just because it is English.
+
+## 14. Attribution and sources
+
+`REF-001` You MUST credit third-party content. External images MUST have credits directly below or at the document's end. For existing quotations or images of uncertain origin, see `REF-003`.
+
+`REF-002` Full reproductions MUST prominently credit the author and source at the start and link to the original.
+
+`REF-003` You MUST NOT invent authors, sources, quotations, or links. If an existing quotation or image has an unverifiable source, you MUST keep known details and mark it “来源未核实”. This exception excludes new citations and full reproductions.

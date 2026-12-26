@@ -2,189 +2,95 @@
 
 English | [中文](code-style-guide.zh.md)
 
-This guide helps the code owner (Owner) understand a change and check it against the business requirements. It covers code readability, naming, code expressions, formatting, and comments. Each project decides its architecture, implementation strategy, testing, and workflows.
+Help the code owner (Owner) verify changes. The project sets architecture, implementation strategy, testing, and workflow.
 
 ## 1. Principles
 
-This guide uses the same requirement levels as [section 2.1 of the technical writing guide](document-style-guide.md).
+**MUST** means required, **MUST NOT** prohibited. **SHOULD** and **SHOULD NOT** mean follow or avoid by default unless justified. **MAY** means optional. Keep IDs stable. Never reuse retired IDs.
 
-- **MUST** means required. **MUST NOT** means prohibited.
-- **SHOULD** means follow by default. **SHOULD NOT** means avoid by default. Both allow exceptions for good reasons.
-- **MAY** means optional.
+`CODE-001` In conflicts, you MUST follow the user's explicit task instructions first, then project conventions, then this guide.
 
-Rule IDs are stable. Never reuse the ID of a deleted rule.
+`READ-001` Given correct, safe solutions meeting project constraints, you MUST prioritize reducing the Owner’s reading and review effort. Resolve competing readability advice in favor of directly verifiable business conditions and outcomes.
 
-`CODE-001` When requirements conflict, you MUST follow the user's explicit instructions for the current task first, then established project conventions, then this guide.
+`CODE-002` Style checks MUST cover only new or changed content. Correctness checks SHOULD include relevant callers, implementations, and docs as needed.
 
-`READ-001` Once correctness, safety, and project requirements are met, you MUST prioritize reducing the mental effort the Owner spends reading and reviewing the code. When readability recommendations conflict, prefer the form that lets the Owner check business conditions and outcomes directly.
+`CODE-003` You MUST preserve syntax in code, commands, paths, URLs, identifiers, and tool directives.
 
-`CODE-002` You MUST limit style checks to new or changed content. To verify correctness, you SHOULD inspect relevant callers, implementations, and documentation as needed.
+`CODE-004` Comment-only edits MUST NOT change behavior.
 
-`CODE-003` You MUST preserve the syntax of code, commands, paths, URLs, identifiers, and tool directives.
+`CODE-005` For local requirements, edits SHOULD stay local. Changes SHOULD NOT include unrelated refactoring, renames, file moves, or whole-file formatting.
 
-`CODE-004` When editing only comments, you MUST NOT change executable behavior.
+## 2. Readability
 
-`CODE-005` For a localized requirement, you SHOULD limit edits to the affected code and documentation. You SHOULD NOT include unrelated refactoring, renames, file moves, or wholesale reformatting in the same change.
+`READ-002` Simple problems SHOULD have simple solutions.
 
-## 2. Code readability principles
+`READ-003` You SHOULD NOT measure simplicity by line count.
 
-`READ-002` You SHOULD use simple solutions for simple problems.
+`READ-004` Core logic SHOULD read continuously from top to bottom.
 
-`READ-003` You SHOULD NOT judge simplicity by line count.
+`READ-005` Steps in one function SHOULD share an abstraction level unless that breaks up a simple flow.
 
-`READ-004` You SHOULD keep the core business logic together so readers can follow it from top to bottom.
+`READ-006` A business function SHOULD show the main steps. Extract details that obscure them. Keep simple shipping logic inline for checkout alone. Consider sharing `calculate_shipping()` when preview uses it too.
 
-`READ-005` Steps within a function SHOULD stay at roughly the same level of abstraction. When uniformity would break up a simple business flow, keep the flow together.
+`READ-007` You SHOULD avoid needless calls and jumps between files.
 
-`READ-006` The function responsible for a business operation SHOULD show its main steps. Consider extracting a function when complex details obscure those steps or several callers must apply the same business rule.
+`READ-008` Abstractions SHOULD clarify behavior or keep shared rules consistent. Rename or reconsider helpers whose purpose requires reading their bodies.
 
-`READ-007` You SHOULD avoid unnecessary function calls and jumps between files.
+`READ-009` You SHOULD NOT add speculative extension points.
 
-`READ-008` You SHOULD introduce an abstraction only when it makes the behavior easier to understand or keeps a shared rule consistent. If readers still need to open a helper to understand the purpose of a call, reconsider its name or whether to keep it.
+`READ-010` You MAY keep minor duplication to avoid complex abstractions. Two sums using `item.price` and `item.weight` are clearer than a helper using `getattr(item, field)`.
 
-`READ-009` You SHOULD NOT add extension points for requirements that do not yet exist.
+`READ-011` Variable and function names SHOULD preserve business meaning even when shortened.
 
-`READ-010` You MAY keep a little duplication if removing it would require a complex abstraction.
+`READ-012` If intent requires mental tracing, you SHOULD first improve names, clarify the algorithm, or extract a function.
 
-`READ-011` Variable and function names SHOULD convey their business meaning accurately. Shorten a name only if the meaning stays clear.
+`READ-013` Comments SHOULD explain why.
 
-`READ-012` If readers have to mentally trace the code to understand its purpose, you SHOULD first try renaming variables, expressing the algorithm more clearly, or extracting a function.
+`READ-014` You MUST retain necessary error handling and safety checks.
 
-`READ-013` Comments SHOULD explain why you chose an approach.
+`READ-015` You SHOULD trace the same business case through each correct solution. Prefer fewer deductions, less state to remember, and fewer jumps between definitions.
 
-`READ-014` You MUST keep necessary error handling and safety checks.
+`READ-016` Locals SHOULD appear near first use and retain one meaning.
 
-`READ-015` When comparing correct implementations, you SHOULD trace the same business case through each. Prefer the one that requires fewer deductions, less state to remember, and fewer jumps between definitions.
+`READ-017` Call sites SHOULD reveal writes, state changes, and external calls.
 
-`READ-016` You SHOULD define local variables close to their first use and keep each variable's meaning consistent throughout its lifetime.
+`READ-018` Failure paths SHOULD show prior effects, whether execution continues, and the resulting state.
 
-`READ-017` Calls that write data, change state, or contact an external service SHOULD make those effects apparent at the call site.
-
-`READ-018` Failure paths SHOULD show which operations have already taken effect, whether processing continues, and what state remains after failure.
-
-**Where to calculate shipping** (`READ-005`, `READ-006`)
-
-Express shipping always costs 12 yuan. Standard shipping is free for members or for orders with a subtotal of at least 100 yuan. Otherwise, it costs 6 yuan.
-
-**Checkout only** Keeping the short calculation inline lets the Owner check the shipping priority and the order total together.
+Here the carrier returns `False` on rejection and the batch status stays unchanged.
 
 ```python
-def calculate_total(order):
-    subtotal = sum(item.price * item.quantity for item in order.items)
-    if order.is_express:
-        shipping = 12
-    elif order.is_member or subtotal >= 100:
-        shipping = 0
-    else:
-        shipping = 6
-    return subtotal + shipping
-```
-
-**Order preview and checkout** The preview shows just the shipping fee. Checkout needs the order total. Both use `calculate_shipping()`, so the Owner can verify the threshold and the express exception in one place.
-
-```python
-def calculate_total(order):
-    subtotal = sum(item.price * item.quantity for item in order.items)
-    return subtotal + calculate_shipping(order, subtotal)
-
-
-def calculate_shipping(order, subtotal):
-    if order.is_express:
-        return 12
-    if order.is_member or subtotal >= 100:
-        return 0
-    return 6
-```
-
-**Keeping a little duplication** (`READ-008`, `READ-010`)
-
-In both examples, `items` is a list of order lines.
-
-**Less clear** To share the summation logic, the helper has to look up attributes by name.
-
-```python
-def sum_by_field(items, field):
-    return sum(getattr(item, field) * item.quantity for item in items)
-
-
-subtotal = sum_by_field(items, "price")
-total_weight = sum_by_field(items, "weight")
-```
-
-**Clearer** The formulas show how the quantity multiplies the unit price and the unit weight in each calculation.
-
-```python
-subtotal = sum(item.price * item.quantity for item in items)
-total_weight = sum(item.weight * item.quantity for item in items)
+accepted = carrier.submit_orders(batch.orders)
+if accepted:
+    batch.mark_submitted()
 ```
 
 ## 3. Naming
 
-### 3.1 Choosing words
+`NAME-001` Names SHOULD explain purpose at the point of use. Clarity takes precedence over brevity.
 
-`NAME-001` Readers SHOULD understand a name's purpose from its use without inspecting the implementation. When brevity and readability conflict, favor readability.
+`NAME-002` You SHOULD use familiar English words in full. Avoid obscure terms, invented abbreviations, and needless jargon.
 
-`NAME-002` You SHOULD use familiar English words in full. Avoid obscure terms, invented abbreviations, and unnecessary jargon.
+`NAME-003` Calls SHOULD make the action and object clear, e.g. `cancel_order(order)` or `order.cancel()`.
 
-`NAME-003` A call SHOULD make the action and its object clear. A verb followed by its object works well for a function such as `cancel_order(order)`. When the receiver identifies the object, `order.cancel()` is enough.
+`NAME-004` Variable names SHOULD describe their data. Boolean names SHOULD state when they are true. Prefer `has_enough_stock` to `stock_check`.
 
-`NAME-004` Variable names SHOULD describe the data they hold. A boolean name SHOULD state the condition that makes it true. For example, `hasOutdatedRecords` indicates that at least one record is out of date.
+`NAME-005` Names MUST follow project conventions. Otherwise they SHOULD reflect language, identifier type, and visibility.
 
-**Naming a boolean** (`NAME-004`)
+`NAME-006` Classes, structs, interfaces, enums, and constants SHOULD follow language conventions.
 
-**Less clear** The name leaves readers guessing whether the stock check passed.
+`NAME-007` You MUST preserve fixed third-party field names. Map them to local names via aliases, annotations, or adapters.
 
-```python
-stock_check = available_quantity >= requested_quantity
-```
+## 4. Expressions
 
-**Clearer** The name states when the value is true.
+`EXPR-001` You SHOULD express intent directly. Use idioms for sums, loops for per-item checks or early exits. Avoid deep nesting, complex chains, and needless type aliases.
 
-```python
-has_enough_stock = available_quantity >= requested_quantity
-```
+`EXPR-002` You SHOULD use idiomatic nullable types without layered wrappers.
 
-### 3.2 Naming conventions
+`EXPR-003` You MUST preserve language and framework requirements for validation, serialization, async calls, and doc generation.
 
-`NAME-005` You MUST follow the project's existing naming conventions. Where the project has none, you SHOULD choose a style such as `snake_case`, `camelCase`, or `PascalCase` according to the language, identifier type, and visibility.
+`EXPR-004` Conditions SHOULD mirror business rules. Avoid needless implicit conversions. Given an equivalent positive form like `is_available`, you MUST NOT negate a negative name as in `not is_not_available`.
 
-| Language | Local variable example | Function or method example |
-| --- | --- | --- |
-| Python and Rust | `content_hash` | `calculate_content_hash()` |
-| Java, Kotlin, JavaScript, and TypeScript | `contentHash` | `calculateContentHash()` |
-| C# | `contentHash` | `CalculateContentHash()` |
-| Go | `contentHash` | `calculateContentHash()` when unexported, `CalculateContentHash()` when exported |
-
-`NAME-006` You SHOULD follow language conventions for classes, structs, interfaces, enums, and constants. For example, Python uses `PascalCase` for classes and `SCREAMING_SNAKE_CASE` for constants.
-
-`NAME-007` You MUST preserve fixed field names in third-party interfaces. Map them to local names with serialization aliases, annotations, or adapters.
-
-## 4. Code expressions
-
-`EXPR-001` You SHOULD choose the form that expresses the operation directly. Use an idiom such as `sum(item.price * item.quantity for item in items)` for a simple total. A loop with clear branches can make per-item checks and early exits easier to follow. Avoid deeply nested expressions, complex call chains, and unnecessary type aliases.
-
-`EXPR-002` You SHOULD use idiomatic nullable types such as Python's `X | None` and TypeScript's `X | null`. Avoid layers of wrappers.
-
-`EXPR-003` You MUST preserve language and framework requirements for validation, serialization, asynchronous calls, and documentation generation.
-
-`EXPR-004` Conditions SHOULD express the business rule directly. Avoid unnecessary implicit conversions. When an affirmative expression has the same meaning, you MUST NOT combine a negative name with another negation. For example, use `is_available` in place of `not is_not_available`.
-
-`EXPR-005` You MAY return early to handle invalid input or an exceptional case. You SHOULD NOT invert the main business condition just to return early.
-
-**Checking refund eligibility** (`EXPR-004`, `EXPR-005`)
-
-In this example, a paid order that has yet to ship qualifies for a full refund. All other orders receive zero.
-
-**Less clear** The condition describes the cases that receive zero. The Owner has to invert it to verify who qualifies.
-
-```python
-def calculate_refund(order):
-    if not order.is_paid or order.has_shipped:
-        return 0
-    return order.total
-```
-
-**Clearer** The condition states both eligibility requirements next to the full refund amount.
+`EXPR-005` You MAY return early for invalid input or exceptional cases. You SHOULD NOT invert the main rule just to exit early. For a full refund on paid, unshipped orders, state eligibility directly.
 
 ```python
 def calculate_refund(order):
@@ -193,83 +99,36 @@ def calculate_refund(order):
     return 0
 ```
 
-**Tracking the effect of a submission** (`READ-017`, `READ-018`)
-
-Assume the carrier always responds and local updates succeed. The carrier returns `True` when it accepts the batch and `False` when it rejects it. Only acceptance changes the local batch status.
-
-**Less clear** The Owner has to inspect both methods to find out which sends the orders and which changes the local status.
-
-```python
-def process_batch(batch, carrier):
-    result = carrier.process(batch.orders)
-    if result:
-        batch.update()
-    return result
-```
-
-**Clearer** The calls show the order of operations. If the carrier rejects the batch, the function returns `False` and the local status stays unchanged.
-
-```python
-def submit_batch(batch, carrier):
-    accepted = carrier.submit_orders(batch.orders)
-    if accepted:
-        batch.mark_submitted()
-    return accepted
-```
-
 ## 5. Formatting
 
-`FMT-001` You MUST follow existing formatters, static checks, indentation, line endings, import order, and line length conventions. You MUST NOT add or replace tools unless asked to do so.
+`FMT-001` You MUST follow project formatters, static checks, indentation, line endings, import order, and line limits. You MUST NOT add or replace tools unless asked.
 
-`FMT-002` Local edits SHOULD match nearby code. Keep the style consistent within each block or expression.
+`FMT-002` Edits SHOULD match nearby code. Keep each block and expression consistent.
 
 ## 6. Comments and docstrings
 
-`CMT-001` You MUST use the language the user specifies for this task. Otherwise, you MUST follow the project's language convention. If neither specifies a language, you MUST use Chinese in Chinese-language projects.
+`CMT-001` You MUST use the requested language. Otherwise you MUST follow project conventions. With neither, Chinese projects MUST use Chinese.
 
-`CMT-002` Chinese prose in comments and docstrings MUST follow the wording and typography rules in the [technical writing guide](document-style-guide.md). Preserve project syntax for parameter names, types, defaults, and exception names.
+`CMT-002` Chinese prose MUST follow the applicable [writing rules](document-style-guide.md). Preserve syntax for parameter names, types, defaults, and exceptions.
 
-`CMT-003` Comments SHOULD be brief and precise. Explain constraints, trade-offs, or consequences that reviewers cannot easily infer from the code.
+`CMT-003` Comments SHOULD briefly and precisely explain nonobvious constraints, trade-offs, or consequences.
 
-`CMT-004` Field descriptions SHOULD explain the business purpose, defaults, and constraints that readers cannot infer from the declaration. Service documentation SHOULD explain what parameters and return values mean and when exceptions occur. Include details that callers need when reading the documentation on its own.
+For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝整批订单。” to “每批 50 笔。”
 
-`CMT-005` When refactoring, you MUST preserve accurate parameter descriptions. When behavior changes, you MUST update all affected comments and docstrings in the same change.
+`CMT-004` Field descriptions SHOULD explain nonobvious purpose, defaults, and limits. Service docs SHOULD explain parameters, results, and exception triggers. Include what callers need when reading docs alone.
 
-`CMT-006` Comments MUST use valid syntax for the language and documentation tools. Typography changes MUST NOT break syntax required by generators, formatters, or type checkers.
+`CMT-005` Refactors MUST preserve accurate parameter descriptions. When behavior changes, you MUST update affected comments and docstrings in the same change.
 
-`CMT-007` You SHOULD NOT add comments that merely describe obvious code. You MUST NOT leave obsolete explanations in place.
+`CMT-006` Comments MUST use valid language and documentation syntax. Typography MUST NOT break generators, formatters, or type checkers.
 
-`CMT-008` When the flow is hard to scan, you SHOULD first improve names, simplify branches, or split functions by responsibility. Add a comment next to the relevant code only if reviewers still need context to judge correctness.
+`CMT-007` Comments SHOULD NOT restate obvious code and MUST NOT retain stale explanations.
 
-**Explaining a batch limit** (`CMT-003`, `CMT-007`)
-
-**Less clear** The comment repeats the assignment.
-
-```python
-# 每批提交 50 笔订单。
-BATCH_SIZE = 50
-```
-
-**Clearer** The comment explains who sets the limit and what happens if the batch exceeds it.
-
-```python
-# 超过物流接口的单次上限时，整批订单都会提交失败。
-BATCH_SIZE = 50
-```
+`CMT-008` For unclear flow, you SHOULD first improve names, simplify branches, or split functions by responsibility. Comment nearby only if context is still needed to judge correctness.
 
 ## 7. Final review
 
-Review the change from the Owner's perspective. Check that the change follows project conventions and preserves exempt content. For comment-only edits, verify that executable behavior is unchanged.
+- Can the Owner verify the flow, conditions, boundaries, and exceptions directly?
+- Are side effects and failure states clear?
+- Are any jumps, abstractions, comments, or edits unnecessary?
 
-| Topic | Review question |
-| --- | --- |
-| Intent | What business requirement does this change implement? |
-| Main flow | Can the Owner follow the main steps from top to bottom? |
-| Conditions | Can the Owner check business conditions, boundaries, and exceptions directly? |
-| Naming | Do names reveal their purpose at the point of use? |
-| Context | Where does the Owner have to jump between definitions or remember intermediate state? |
-| Abstraction | Which details can the Owner skip because of this helper? Which shared rule does it keep consistent? |
-| Side effects | Which calls write data, change state, or contact external services? |
-| Failure | If a step fails, what has already taken effect, what runs next, and what state remains? |
-| Comments | What would the Owner miss if an internal comment were removed? |
-| Scope | Does the change include unrelated edits that the Owner would have to review? |
+Verify project conventions, exempt content, and unchanged behavior for comment-only edits.
