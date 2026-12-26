@@ -2,7 +2,7 @@
 
 English | [中文](code-style-guide.zh.md)
 
-This guide helps reviewers quickly understand code changes and assess their correctness. It covers code readability, naming, code expressions, formatting, and comments. Each project decides its architecture, implementation strategy, testing, and workflows.
+This guide helps the code owner (Owner) understand a change and check it against the business requirements. It covers code readability, naming, code expressions, formatting, and comments. Each project decides its architecture, implementation strategy, testing, and workflows.
 
 ## 1. Principles
 
@@ -16,15 +16,17 @@ Rule IDs are stable. Never reuse the ID of a deleted rule.
 
 `CODE-001` When requirements conflict, you MUST follow the user's explicit instructions for the current task first, then established project conventions, then this guide.
 
-`CODE-002` You MUST limit your review to new or changed content. You SHOULD NOT reformat entire files for consistency.
+`READ-001` Once correctness, safety, and project requirements are met, you MUST prioritize reducing the mental effort the Owner spends reading and reviewing the code. When readability recommendations conflict, prefer the form that lets the Owner check business conditions and outcomes directly.
+
+`CODE-002` You MUST limit style checks to new or changed content. To verify correctness, you SHOULD inspect relevant callers, implementations, and documentation as needed.
 
 `CODE-003` You MUST preserve the syntax of code, commands, paths, URLs, identifiers, and tool directives.
 
 `CODE-004` When editing only comments, you MUST NOT change executable behavior.
 
-## 2. Code readability principles
+`CODE-005` For a localized requirement, you SHOULD limit edits to the affected code and documentation. You SHOULD NOT include unrelated refactoring, renames, file moves, or wholesale reformatting in the same change.
 
-`READ-001` You SHOULD prioritize reducing the mental effort it takes to understand the code.
+## 2. Code readability principles
 
 `READ-002` You SHOULD use simple solutions for simple problems.
 
@@ -32,19 +34,19 @@ Rule IDs are stable. Never reuse the ID of a deleted rule.
 
 `READ-004` You SHOULD keep the core business logic together so readers can follow it from top to bottom.
 
-`READ-005` The steps within a function SHOULD stay at roughly the same level of abstraction.
+`READ-005` Steps within a function SHOULD stay at roughly the same level of abstraction. When uniformity would break up a simple business flow, keep the flow together.
 
-`READ-006` You SHOULD use the main function to express the business flow and extract complex implementation details into separate functions.
+`READ-006` The function responsible for a business operation SHOULD show its main steps. Consider extracting a function when complex details obscure those steps or several callers must apply the same business rule.
 
 `READ-007` You SHOULD avoid unnecessary function calls and jumps between files.
 
-`READ-008` You SHOULD avoid excessive abstraction, encapsulation, and design complexity.
+`READ-008` You SHOULD introduce an abstraction only when it makes the behavior easier to understand or keeps a shared rule consistent. If readers still need to open a helper to understand the purpose of a call, reconsider its name or whether to keep it.
 
 `READ-009` You SHOULD NOT add extension points for requirements that do not yet exist.
 
 `READ-010` You MAY keep a little duplication if removing it would require a complex abstraction.
 
-`READ-011` Variable and function names SHOULD be concise and convey their business meaning accurately.
+`READ-011` Variable and function names SHOULD convey their business meaning accurately. Shorten a name only if the meaning stays clear.
 
 `READ-012` If readers have to mentally trace the code to understand its purpose, you SHOULD first try renaming variables, expressing the algorithm more clearly, or extracting a function.
 
@@ -52,11 +54,19 @@ Rule IDs are stable. Never reuse the ID of a deleted rule.
 
 `READ-014` You MUST keep necessary error handling and safety checks.
 
-`READ-015` When several implementations are correct, you SHOULD prefer the easiest one to understand.
+`READ-015` When comparing correct implementations, you SHOULD trace the same business case through each. Prefer the one that requires fewer deductions, less state to remember, and fewer jumps between definitions.
 
-**Extracting a shipping rule** (`READ-006`)
+`READ-016` You SHOULD define local variables close to their first use and keep each variable's meaning consistent throughout its lifetime.
 
-**Less clear** The shipping conditions interrupt the calculation of the order total.
+`READ-017` Calls that write data, change state, or contact an external service SHOULD make those effects apparent at the call site.
+
+`READ-018` Failure paths SHOULD show which operations have already taken effect, whether processing continues, and what state remains after failure.
+
+**Where to calculate shipping** (`READ-005`, `READ-006`)
+
+Express shipping always costs 12 yuan. Standard shipping is free for members or for orders with a subtotal of at least 100 yuan. Otherwise, it costs 6 yuan.
+
+**Checkout only** Keeping the short calculation inline lets the Owner check the shipping priority and the order total together.
 
 ```python
 def calculate_total(order):
@@ -70,7 +80,7 @@ def calculate_total(order):
     return subtotal + shipping
 ```
 
-**Clearer** Readers can see that the order total is the subtotal plus shipping. The shipping function shows that the express rate takes priority over free shipping.
+**Order preview and checkout** The preview shows just the shipping fee. Checkout needs the order total. Both use `calculate_shipping()`, so the Owner can verify the threshold and the express exception in one place.
 
 ```python
 def calculate_total(order):
@@ -116,7 +126,7 @@ total_weight = sum(item.weight * item.quantity for item in items)
 
 `NAME-002` You SHOULD use familiar English words in full. Avoid obscure terms, invented abbreviations, and unnecessary jargon.
 
-`NAME-003` Function and method names SHOULD use a verb followed by its object. For a method that hashes content, `calculateContentHash()` is clearer than `digest()`.
+`NAME-003` A call SHOULD make the action and its object clear. A verb followed by its object works well for a function such as `cancel_order(order)`. When the receiver identifies the object, `order.cancel()` is enough.
 
 `NAME-004` Variable names SHOULD describe the data they hold. A boolean name SHOULD state the condition that makes it true. For example, `hasOutdatedRecords` indicates that at least one record is out of date.
 
@@ -151,33 +161,60 @@ has_enough_stock = available_quantity >= requested_quantity
 
 ## 4. Code expressions
 
-`EXPR-001` You SHOULD prefer ordinary loops and clear branches. Avoid clever shorthand, nested expressions, complex call chains, and unnecessary type aliases.
+`EXPR-001` You SHOULD choose the form that expresses the operation directly. Use an idiom such as `sum(item.price * item.quantity for item in items)` for a simple total. A loop with clear branches can make per-item checks and early exits easier to follow. Avoid deeply nested expressions, complex call chains, and unnecessary type aliases.
 
 `EXPR-002` You SHOULD use idiomatic nullable types such as Python's `X | None` and TypeScript's `X | null`. Avoid layers of wrappers.
 
 `EXPR-003` You MUST preserve language and framework requirements for validation, serialization, asynchronous calls, and documentation generation.
 
-`EXPR-004` You SHOULD prefer direct, affirmative expressions. Avoid unnecessary double negatives and implicit conversions.
+`EXPR-004` Conditions SHOULD express the business rule directly. Avoid unnecessary implicit conversions. When an affirmative expression has the same meaning, you MUST NOT combine a negative name with another negation. For example, use `is_available` in place of `not is_not_available`.
 
-**Returning early** (`EXPR-001`)
+`EXPR-005` You MAY return early to handle invalid input or an exceptional case. You SHOULD NOT invert the main business condition just to return early.
 
-**Less clear** The refund amount is buried inside two conditions.
+**Checking refund eligibility** (`EXPR-004`, `EXPR-005`)
 
-```python
-def calculate_refund(order):
-    if order.is_paid:
-        if not order.has_shipped:
-            return order.total
-    return 0
-```
+In this example, a paid order that has yet to ship qualifies for a full refund. All other orders receive zero.
 
-**Clearer** The first branch handles both cases where no refund is due. The last line gives the refund amount.
+**Less clear** The condition describes the cases that receive zero. The Owner has to invert it to verify who qualifies.
 
 ```python
 def calculate_refund(order):
     if not order.is_paid or order.has_shipped:
         return 0
     return order.total
+```
+
+**Clearer** The condition states both eligibility requirements next to the full refund amount.
+
+```python
+def calculate_refund(order):
+    if order.is_paid and not order.has_shipped:
+        return order.total
+    return 0
+```
+
+**Tracking the effect of a submission** (`READ-017`, `READ-018`)
+
+Assume the carrier always responds and local updates succeed. The carrier returns `True` when it accepts the batch and `False` when it rejects it. Only acceptance changes the local batch status.
+
+**Less clear** The Owner has to inspect both methods to find out which sends the orders and which changes the local status.
+
+```python
+def process_batch(batch, carrier):
+    result = carrier.process(batch.orders)
+    if result:
+        batch.update()
+    return result
+```
+
+**Clearer** The calls show the order of operations. If the carrier rejects the batch, the function returns `False` and the local status stays unchanged.
+
+```python
+def submit_batch(batch, carrier):
+    accepted = carrier.submit_orders(batch.orders)
+    if accepted:
+        batch.mark_submitted()
+    return accepted
 ```
 
 ## 5. Formatting
@@ -194,7 +231,7 @@ def calculate_refund(order):
 
 `CMT-003` Comments SHOULD be brief and precise. Explain constraints, trade-offs, or consequences that reviewers cannot easily infer from the code.
 
-`CMT-004` Field descriptions in data models SHOULD cover purpose, defaults, and constraints. Service documentation SHOULD describe parameters, return values, and exceptions.
+`CMT-004` Field descriptions SHOULD explain the business purpose, defaults, and constraints that readers cannot infer from the declaration. Service documentation SHOULD explain what parameters and return values mean and when exceptions occur. Include details that callers need when reading the documentation on its own.
 
 `CMT-005` When refactoring, you MUST preserve accurate parameter descriptions. When behavior changes, you MUST update all affected comments and docstrings in the same change.
 
@@ -222,7 +259,17 @@ BATCH_SIZE = 50
 
 ## 7. Final review
 
-- Can reviewers quickly identify the main flow and key conditions from the code?
-- What information relevant to the review would be lost if an internal comment were removed?
-- Does the change follow the code and comment conventions? Is exempt content intact?
-- For comment-only edits, is executable behavior unchanged?
+Review the change from the Owner's perspective. Check that the change follows project conventions and preserves exempt content. For comment-only edits, verify that executable behavior is unchanged.
+
+| Topic | Review question |
+| --- | --- |
+| Intent | What business requirement does this change implement? |
+| Main flow | Can the Owner follow the main steps from top to bottom? |
+| Conditions | Can the Owner check business conditions, boundaries, and exceptions directly? |
+| Naming | Do names reveal their purpose at the point of use? |
+| Context | Where does the Owner have to jump between definitions or remember intermediate state? |
+| Abstraction | Which details can the Owner skip because of this helper? Which shared rule does it keep consistent? |
+| Side effects | Which calls write data, change state, or contact external services? |
+| Failure | If a step fails, what has already taken effect, what runs next, and what state remains? |
+| Comments | What would the Owner miss if an internal comment were removed? |
+| Scope | Does the change include unrelated edits that the Owner would have to review? |

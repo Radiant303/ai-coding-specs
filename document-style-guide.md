@@ -202,7 +202,12 @@ Count characters in rendered prose, excluding code and URLs. Count lines only in
 正确：全文统一使用 AGENTS.md。
 ```
 
-`TXT-109` You SHOULD explain each point fully in one place and refer back to it elsewhere. Repeat information only when adding details or use cases.
+`TXT-109` You SHOULD explain each point fully in one place and refer to it elsewhere. Where readers need to make a decision or take action, you MAY briefly restate essential conditions, limits, or consequences so readers can proceed without looking them up.
+
+```text
+不佳：分批提交订单时，请查阅第 3 节中的数量限制和重试方法。
+推荐：分批提交订单时，每批最多 50 笔。超过上限时，整批提交失败。重试方法见第 3 节。
+```
 
 `TXT-110` When describing information categories and the files or sections that contain them, you MUST state which content belongs where.
 
@@ -369,7 +374,7 @@ English currency names SHOULD follow ISO 4217.
 
 `ENG-003` When translating into Chinese, you MUST replace English ellipses with Chinese ones. You MUST enclose book and film titles in `《》`.
 
-`ENG-004` At first use, you SHOULD give a Chinese gloss in parentheses after an English term. When a foreign abbreviation needs a definition, you MUST give its full English name and Chinese name at first use. Use the abbreviation alone thereafter.
+`ENG-004` You MAY use English terms and foreign abbreviations familiar to your readers without explanation. If readers may be unfamiliar with an English term, you SHOULD give a Chinese explanation in parentheses at first use. When a foreign abbreviation needs a definition, you MUST give its full English name and Chinese name at first use. You MAY use the abbreviation alone thereafter.
 
 ```text
 IOC（International Olympic Committee，国际奥林匹克委员会）
@@ -394,7 +399,7 @@ You MUST check new or changed content in this order.
 3. **Structure** — Check heading levels, paragraph focus, and filenames.
 4. **Wording** — Review long sentences, negative phrasing, passive voice, and ambiguous pronouns.
 5. **Instructions** — Specify stages, keep action terms consistent, remove redundant exclusions, make objects easy to scan, and put prerequisites first.
-6. **Organization** — Use consistent names and direct references. Map each category to its file or section and remove redundant explanations.
+6. **Organization** — Use consistent names and direct references. Map each category to its file or section. Remove redundant explanations while keeping details readers need to decide or act.
 7. **Formatting** — Check spacing around English text and numbers, punctuation, numeric formats, and English conventions.
 8. **Consistency** — Use consistent forms for similar new or edited content. Resolve conflicts under section 2.2.
 
