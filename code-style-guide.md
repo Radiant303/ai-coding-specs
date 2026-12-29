@@ -132,6 +132,12 @@ assert.doesNotMatch('AB1234567', ORDER_ID_PATTERN);
 
 `EXPR-014` For common formats such as email addresses, mobile phone numbers, national ID numbers, dates, URLs, and IP addresses, you MUST give priority to validators from the standard library, the framework, or established libraries the project already uses. When an existing tool meets the requirements, you MUST NOT write your own regular expression or reimplement the validation logic. You SHOULD check additional business rules separately.
 
+`EXPR-015` For fixed business identifiers, you SHOULD reuse existing definitions and constrain the allowed values consistently. For example, use enums, literal unions, or named constants for business states, operation types, event names, audit actions, and error codes. You MAY use clear literals directly when their types already constrain them. If the same identifier appears in multiple places without a shared constraint, you MUST define it centrally.
+
+`EXPR-016` When a finite set of states determines business behavior, you SHOULD use a mapping or branches that support exhaustiveness checks. Unless the business rules specify a default, you MUST NOT use a fallback to assign a business action to an omitted state. If the type system cannot check coverage, you SHOULD use automated tests to verify that every state is covered. For critical mappings, you SHOULD also test the actual behavior for each state.
+
+For example, when creating a post, `draft` maps to the audit action `posts.create_draft` and `published` maps to `posts.publish`. Swapping the two actions still covers every state but produces incorrect audit records.
+
 ## 5. Formatting
 
 `FMT-001` You MUST follow project formatters, static checks, indentation, line endings, import order, and line limits. You MUST NOT add or replace tools unless asked.
