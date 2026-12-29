@@ -99,6 +99,14 @@ def calculate_refund(order):
     return 0
 ```
 
+`EXPR-006` You MUST NOT hardcode business data, environment settings, account IDs, secrets, or deployment paths in business logic. Prefer existing data sources and configuration. `SPECIAL_CUSTOMER_ID = 10086` still hardcodes a customer.
+
+`EXPR-007` Business decisions MUST follow explicit requirements. You MUST NOT hardcode inputs, outputs, or branches just to pass a test, match a sample, or handle one case.
+
+`EXPR-008` Nonobvious fixed values SHOULD use descriptive constants or enums. Reuse existing definitions first. You MAY use clear literals (like zero in `quantity <= 0`), mathematical constants, and protocol-defined values directly. Tests may include synthetic data.
+
+`EXPR-009` If required rules, configuration, or data are missing, identify the gap. You MUST NOT invent defaults, return values, or fallback behavior.
+
 ## 5. Formatting
 
 `FMT-001` You MUST follow project formatters, static checks, indentation, line endings, import order, and line limits. You MUST NOT add or replace tools unless asked.
