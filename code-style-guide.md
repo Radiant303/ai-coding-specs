@@ -125,7 +125,23 @@ For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝�
 
 `CMT-008` For unclear flow, you SHOULD first improve names, simplify branches, or split functions by responsibility. Comment nearby only if context is still needed to judge correctness.
 
-## 7. Final review
+## 7. Git commit messages
+
+`GIT-001` A commit message MUST start with a header, followed by an optional body and an optional footer. Leave one blank line between sections. Limit each line to 100 characters.
+
+`GIT-002` The header MUST follow `<type>(<scope>): <subject>` with one space after the ASCII colon. Only `scope` and its enclosing parentheses may be omitted together. For changes spanning multiple scopes, you MAY use `*`.
+
+`GIT-003` You MUST choose the `type` that matches the change.
+
+- `feat` for new features, `fix` for bug fixes, `refactor` for refactoring, `perf` for performance or user experience improvements, `style` for formatting only, `docs` for documentation, and `test` for tests.
+- `build` for builds or dependencies, `ci` for continuous integration, and `chore` for build processes or supporting tools.
+- `revert` for reversions, `merge` for merges, and `sync` for synchronizing fixes across branches.
+
+`GIT-004` You MUST use the present tense and imperative mood in both the `subject` and the body. Keep the subject short and omit trailing punctuation. Start an English subject with a lowercase letter. Explain the motivation in the body and compare the behavior before and after the change.
+
+`GIT-005` If the commit closes a GitHub issue, you MUST list it in the footer (e.g. `Closes #123`). For breaking changes, you MUST start the footer entry with `Breaking CHANGE:`, followed by one space or two newline characters, then the description.
+
+## 8. Final review
 
 - Can the Owner verify the flow, conditions, boundaries, and exceptions directly?
 - Are side effects and failure states clear?

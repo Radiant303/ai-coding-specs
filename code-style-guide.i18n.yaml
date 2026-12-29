@@ -26,6 +26,10 @@
   en: "8b579ca31c259245"
   zh: "6126f735d113b325"
   rules: [CMT-001, CMT-002, CMT-003, CMT-004, CMT-005, CMT-006, CMT-007, CMT-008]
-/code-and-comment-style-guide/7-final-review:
-  en: "f1836ce0648fda48"
-  zh: "d6cf26ced498d9c2"
+/code-and-comment-style-guide/7-git-commit-messages:
+  en: "fbe9659431439461"
+  zh: "62bf125da9d22800"
+  rules: [GIT-001, GIT-002, GIT-003, GIT-004, GIT-005]
+/code-and-comment-style-guide/8-final-review:
+  en: "5a1ebf446c250036"
+  zh: "d7feb34bebc7a70d"
