@@ -32,7 +32,7 @@ Help the code owner (Owner) verify changes. The project sets architecture, imple
 
 `READ-006` A business function SHOULD show the main steps. Extract details that obscure them. Keep simple shipping logic inline for checkout alone. Consider sharing `calculate_shipping()` when preview uses it too.
 
-`READ-007` You SHOULD avoid needless calls and jumps between files.
+`READ-007` You SHOULD avoid needless calls and jumps between files. When organizing or splitting files, follow the project's directory conventions. Files that developers often read or change together SHOULD share a directory or live in nearby subdirectories.
 
 `READ-008` Abstractions SHOULD clarify behavior or keep shared rules consistent. Rename or reconsider helpers whose purpose requires reading their bodies.
 
@@ -66,7 +66,7 @@ if accepted:
 
 ## 3. Naming
 
-`NAME-001` Names SHOULD explain purpose at the point of use. Clarity takes precedence over brevity.
+`NAME-001` Names SHOULD explain purpose at the point of use. Clarity takes precedence over brevity. Together, the directory and file names SHOULD reveal the file's responsibility. For example, the checkout page's shipping calculation is easier to find in `checkout/shipping-fee.ts` than in `checkout/utils.ts`.
 
 `NAME-002` You SHOULD use familiar English words in full. Avoid obscure terms, invented abbreviations, and needless jargon.
 
