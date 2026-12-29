@@ -130,6 +130,8 @@ assert.doesNotMatch('AB1234567', ORDER_ID_PATTERN);
 
 `EXPR-013` You MUST NOT encode complex business logic in a single regular expression. Check independent conditions separately. For example, if the first two letters identify a region, validate the order ID format first, then check whether the region is allowed.
 
+`EXPR-014` For common formats such as email addresses, mobile phone numbers, national ID numbers, dates, URLs, and IP addresses, you MUST give priority to validators from the standard library, the framework, or established libraries the project already uses. When an existing tool meets the requirements, you MUST NOT write your own regular expression or reimplement the validation logic. You SHOULD check additional business rules separately.
+
 ## 5. Formatting
 
 `FMT-001` You MUST follow project formatters, static checks, indentation, line endings, import order, and line limits. You MUST NOT add or replace tools unless asked.
