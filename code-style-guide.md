@@ -52,7 +52,7 @@ Help the code owner (Owner) verify changes. The project sets architecture, imple
 
 `READ-016` Locals SHOULD appear near first use and retain one meaning.
 
-`READ-017` Call sites SHOULD reveal writes, state changes, and external calls.
+`READ-017` Call sites SHOULD reveal writes, state changes, and external calls. When a parameter has a fixed set of values, callers SHOULD be able to find all options in the interface without reading the implementation.
 
 `READ-018` Failure paths SHOULD show prior effects, whether execution continues, and the resulting state.
 
@@ -103,7 +103,7 @@ def calculate_refund(order):
 
 `EXPR-007` Business decisions MUST follow explicit requirements. You MUST NOT hardcode inputs, outputs, or branches just to pass a test, match a sample, or handle one case.
 
-`EXPR-008` Nonobvious fixed values SHOULD use descriptive constants or enums. Reuse existing definitions first. You MAY use clear literals (like zero in `quantity <= 0`), mathematical constants, and protocol-defined values directly. Tests may include synthetic data.
+`EXPR-008` Nonobvious fixed values, such as a title length limit, SHOULD use descriptive constants or enums. Reuse existing definitions first. Except for the business identifiers covered by `EXPR-015`, you MAY use clear literals (like zero in `quantity <= 0`), mathematical constants, and protocol-defined values directly. Tests may include synthetic data.
 
 `EXPR-009` If required rules, configuration, or data are missing, identify the gap. You MUST NOT invent defaults, return values, or fallback behavior.
 
@@ -132,11 +132,15 @@ assert.doesNotMatch('AB1234567', ORDER_ID_PATTERN);
 
 `EXPR-014` For common formats such as email addresses, mobile phone numbers, national ID numbers, dates, URLs, and IP addresses, you MUST give priority to validators from the standard library, the framework, or established libraries the project already uses. When an existing tool meets the requirements, you MUST NOT write your own regular expression or reimplement the validation logic. You SHOULD check additional business rules separately.
 
-`EXPR-015` For fixed business identifiers, you SHOULD reuse existing definitions and constrain the allowed values consistently. For example, use enums, literal unions, or named constants for business states, operation types, event names, audit actions, and error codes. You MAY use clear literals directly when their types already constrain them. If the same identifier appears in multiple places without a shared constraint, you MUST define it centrally.
+`EXPR-015` You MUST define each set of fixed business identifiers once and reuse it. These include states, categories, operation types, event names, audit actions, and error codes. When callers choose from a fixed set of values, you SHOULD use an enum to define both the type and its members. If language or project constraints rule out enums, use a group of named constants.
+
+When selecting a specific business identifier, you MUST reference a named member. This applies to arguments, comparisons, assignments, and both mapping keys and values. You MUST NOT write the underlying literal directly in business logic, even with a literal union type.
+
+For example, defining `TaxonomyKind` and `PostAuditAction` as TypeScript string enums removes the need to combine `as const`, `typeof`, and `keyof` to derive their types. Callers can pass `TaxonomyKind.Tags` or `PostAuditAction.CreateDraft` directly.
 
 `EXPR-016` When a finite set of states determines business behavior, you SHOULD use a mapping or branches that support exhaustiveness checks. Unless the business rules specify a default, you MUST NOT use a fallback to assign a business action to an omitted state. If the type system cannot check coverage, you SHOULD use automated tests to verify that every state is covered. For critical mappings, you SHOULD also test the actual behavior for each state.
 
-For example, when creating a post, `draft` maps to the audit action `posts.create_draft` and `published` maps to `posts.publish`. Swapping the two actions still covers every state but produces incorrect audit records.
+When mappings share the same states and usually change together, consider grouping them by state. For example, list the audit actions for post creation, edits, and status changes under each target state. Test that `actionsByStatus[PostStatus.Draft].create` equals `PostAuditAction.CreateDraft`. Assigning `PostAuditAction.Publish` by mistake would still pass the enum type check.
 
 ## 5. Formatting
 
