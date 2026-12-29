@@ -107,6 +107,27 @@ def calculate_refund(order):
 
 `EXPR-009`：缺少必要的业务规则、配置或数据时，说明缺少的信息。MUST NOT 擅自编造默认值、返回结果或兜底逻辑。
 
+`EXPR-010`：字符串方法能直接完成相同的判断时，MUST NOT 使用正则表达式。例如，检查固定前缀时，用 `url.startsWith('https://')` 代替 `/^https:\/\//.test(url)`。
+
+`EXPR-011`：需要使用正则表达式时，MUST 用常量或函数封装，名称要说明业务用途。
+
+`EXPR-012`：如果审查者需要逐段推导才能确定匹配范围，就按复杂正则表达式处理。对于复杂正则表达式，作者 MUST 用业务语言说明匹配条件，给出正反例并编写单元测试。测试要覆盖边界情况和容易误匹配的输入。
+
+本例中，订单号的前两位是大写英文字母，后六位是数字。
+
+```javascript
+import assert from 'node:assert/strict';
+
+const ORDER_ID_PATTERN = /^[A-Z]{2}\d{6}$/;
+
+assert.match('AB123456', ORDER_ID_PATTERN);
+assert.doesNotMatch('ab123456', ORDER_ID_PATTERN);
+assert.doesNotMatch('AB12345', ORDER_ID_PATTERN);
+assert.doesNotMatch('AB1234567', ORDER_ID_PATTERN);
+```
+
+`EXPR-013`：MUST NOT 把复杂的业务逻辑写进一条正则表达式。独立的条件要分开判断。例如，若订单号的前两个字母表示地区，先检查订单号格式，再核对地区是否在允许列表中。
+
 ## 5. 代码格式
 
 `FMT-001`：MUST 遵循项目的格式化工具、静态检查、缩进、换行、导入顺序和行宽约定。未经要求，MUST NOT 新增或替换工具。

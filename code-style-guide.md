@@ -107,6 +107,27 @@ def calculate_refund(order):
 
 `EXPR-009` If required rules, configuration, or data are missing, identify the gap. You MUST NOT invent defaults, return values, or fallback behavior.
 
+`EXPR-010` When a string method expresses the same check directly, you MUST NOT use a regular expression. For a literal prefix check, use `url.startsWith('https://')` in place of `/^https:\/\//.test(url)`.
+
+`EXPR-011` When a regular expression is necessary, you MUST encapsulate it in a constant or function whose name conveys its business purpose.
+
+`EXPR-012` Treat a regular expression as complex if reviewers must trace it piece by piece to tell what matches. For complex patterns, the author MUST explain the criteria in business terms, give examples of matches and nonmatches, and write unit tests covering boundaries and likely false positives.
+
+In this example, an order ID consists of two uppercase English letters followed by six digits.
+
+```javascript
+import assert from 'node:assert/strict';
+
+const ORDER_ID_PATTERN = /^[A-Z]{2}\d{6}$/;
+
+assert.match('AB123456', ORDER_ID_PATTERN);
+assert.doesNotMatch('ab123456', ORDER_ID_PATTERN);
+assert.doesNotMatch('AB12345', ORDER_ID_PATTERN);
+assert.doesNotMatch('AB1234567', ORDER_ID_PATTERN);
+```
+
+`EXPR-013` You MUST NOT encode complex business logic in a single regular expression. Check independent conditions separately. For example, if the first two letters identify a region, validate the order ID format first, then check whether the region is allowed.
+
 ## 5. Formatting
 
 `FMT-001` You MUST follow project formatters, static checks, indentation, line endings, import order, and line limits. You MUST NOT add or replace tools unless asked.
