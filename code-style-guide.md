@@ -107,13 +107,15 @@ def calculate_refund(order):
 
 `EXPR-009` If required rules, configuration, or data are missing, identify the gap. You MUST NOT invent defaults, return values, or fallback behavior.
 
-`EXPR-010` When a string method expresses the same check directly, you MUST NOT use a regular expression. For a literal prefix check, use `url.startsWith('https://')` in place of `/^https:\/\//.test(url)`.
+`EXPR-010` If any other approach meets the requirements and project constraints, you MUST NOT use a regular expression. First consider direct comparisons, string methods, set membership, separate checks, or an existing parser.
 
-`EXPR-011` When a regular expression is necessary, you MUST encapsulate it in a constant or function whose name conveys its business purpose.
+For example, use `url.startsWith('https://')` to check a literal prefix and `allowedRegions.has(region)` to check whether a region is allowed.
+
+`EXPR-011` When using a regular expression, the author MUST identify the specific requirement that alternatives cannot meet and encapsulate the pattern in a constant or function named for its business purpose. Brevity or convenience alone is insufficient.
 
 `EXPR-012` Treat a regular expression as complex if reviewers must trace it piece by piece to tell what matches. For complex patterns, the author MUST explain the criteria in business terms, give examples of matches and nonmatches, and write unit tests covering boundaries and likely false positives.
 
-In this example, an order ID consists of two uppercase English letters followed by six digits.
+Assume the validation API accepts only regular expressions. An order ID consists of two uppercase English letters followed by six digits.
 
 ```javascript
 import assert from 'node:assert/strict';
