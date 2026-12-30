@@ -10,57 +10,57 @@ Some design and review rules draw on DeepSeek Harness, section G (G.1, G.2, and 
 
 **MUST** means required, **MUST NOT** prohibited. **SHOULD** and **SHOULD NOT** mean follow or avoid by default unless justified. **MAY** means optional. Keep IDs stable. Never reuse retired IDs.
 
-`CODE-001` In conflicts, you MUST follow the user's explicit task instructions first, then project conventions, then this guide.
+`CODE-001` In conflicts, you MUST follow explicit user instructions for this task first, then project conventions, then this guide.
 
-`READ-001` Given correct, safe solutions meeting project constraints, you MUST prioritize reducing the Owner’s reading and review effort. Resolve competing readability advice in favor of directly verifiable business conditions and outcomes.
+`READ-001` Among correct, safe solutions that fit the project, you MUST prioritize ease of reading and review for the Owner. When advice conflicts, favor directly verifiable business conditions and outcomes.
 
-`CODE-002` Style checks MUST cover only new or changed content. Correctness checks SHOULD include relevant callers, implementations, and docs as needed.
+`CODE-002` Style checks MUST cover only new or changed content. Correctness checks SHOULD cover affected callers, implementations, and docs as needed.
 
 `CODE-003` You MUST preserve syntax in code, commands, paths, URLs, identifiers, and tool directives.
 
-`CODE-004` Comment-only edits MUST NOT change behavior.
+`CODE-004` Comment-only edits MUST NOT change behavior. Check the diff for changes to statements or tool directives.
 
-`CODE-005` For local requirements, edits SHOULD stay local. Changes SHOULD NOT include unrelated refactoring, renames, file moves, or whole-file formatting.
+`CODE-005` Local tasks SHOULD change only relevant code and docs. You SHOULD NOT include unrelated refactors, renames, moves, or whole-file formatting.
 
-`CODE-006` When adding or changing a rule in this guide, you SHOULD state when it applies, what problem it prevents, and what counts as a violation. Explain how a reviewer or an automated check can spot violations. For ambiguous cases, compare a violation and a valid solution for the same task. State when exceptions apply.
+`CODE-006` New or revised rules in this guide SHOULD state scope, risk, and how to detect violations by review or automation. For ambiguous cases, compare a violation and a valid solution for the same task. State any exceptions.
 
 ## 2. Readability
 
-`READ-002` Simple problems SHOULD have simple solutions.
+`READ-002` Simple tasks SHOULD use direct solutions. Question wrappers that only forward arguments without serving an interface or business need.
 
-`READ-003` You SHOULD NOT measure simplicity by line count.
+`READ-003` You SHOULD NOT measure simplicity by line count. Reconsider splits that scatter one decision across files.
 
-`READ-004` Core logic SHOULD read continuously from top to bottom.
+`READ-004` Core logic SHOULD let readers trace an input through key decisions to the result from top to bottom.
 
-`READ-005` Steps in one function SHOULD share an abstraction level unless that breaks up a simple flow.
+`READ-005` Steps in a function SHOULD share an abstraction level. Move postal code parsing into address validation if it obscures checkout. Keep simple flows intact.
 
-`READ-006` A business function SHOULD show the main steps. Extract details that obscure them. Keep simple shipping logic inline for checkout alone. Consider sharing `calculate_shipping()` when preview uses it too.
+`READ-006` Business functions SHOULD show the main steps. Extract distracting details. Keep simple shipping logic inline for checkout alone. Consider sharing `calculate_shipping()` if previews need it too.
 
-`READ-007` You SHOULD avoid needless calls and jumps between files. When organizing or splitting files, follow the project's directory conventions. Files that developers often read or change together SHOULD share a directory or live in nearby subdirectories.
+`READ-007` You SHOULD avoid needless calls and file jumps. Within the project layout, files often read or changed together SHOULD sit in the same or nearby directories.
 
-`READ-008` Abstractions SHOULD clarify behavior or keep shared rules consistent. Rename or reconsider helpers whose purpose requires reading their bodies.
+`READ-008` Abstractions SHOULD clarify behavior or unify shared rules. If a helper’s purpose requires reading its body, consider renaming or inlining it.
 
-`READ-009` You SHOULD NOT add speculative extension points.
+`READ-009` You SHOULD NOT add speculative extension points. Identify the caller or confirmed need for each option or hook.
 
 `READ-010` You MAY keep minor duplication to avoid complex abstractions. Two sums using `item.price` and `item.weight` are clearer than a helper using `getattr(item, field)`.
 
-`READ-011` Variable and function names SHOULD preserve business meaning even when shortened.
+`READ-011` Variable and function names SHOULD retain business meaning. Where both totals appear, shortening `discounted_total` to `total` hides which amount includes the discount.
 
 `READ-012` If intent requires mental tracing, you SHOULD first improve names, clarify the algorithm, or extract a function.
 
-`READ-013` Comments SHOULD explain why.
+`READ-013` Comments SHOULD explain why. See `CMT-003`.
 
-`READ-014` You MUST retain necessary error handling and safety checks.
+`READ-014` You MUST retain necessary error handling and safety checks. For example, failed authorization must still block restricted operations.
 
-`READ-015` You SHOULD trace the same business case through each correct solution. Prefer fewer deductions, less state to remember, and fewer jumps between definitions.
+`READ-015` You SHOULD trace one business case through each correct solution. Prefer fewer deductions, less state to remember, and fewer jumps between definitions.
 
-`READ-016` Locals SHOULD appear near first use and retain one meaning.
+`READ-016` Locals SHOULD stay near first use and keep one meaning. Name unit price and line total separately.
 
-`READ-017` Call sites SHOULD reveal writes, state changes, and external calls.
+`READ-017` Call sites SHOULD reveal writes, state changes, and external calls. `carrier.submit_orders` signals a submission that `get_batch` would hide.
 
-`READ-018` Failure paths SHOULD show prior effects, whether execution continues, and the resulting state.
+`READ-018` Failure paths SHOULD show what took effect, whether processing continues, and the resulting state.
 
-Here the carrier returns `False` on rejection and the batch status stays unchanged.
+The carrier returns `False` on rejection. Marking the batch before acceptance would record a failed submission as successful.
 
 ```python
 accepted = carrier.submit_orders(batch.orders)
@@ -70,19 +70,19 @@ if accepted:
 
 ## 3. Naming
 
-`NAME-001` Names SHOULD explain purpose at the point of use. Clarity takes precedence over brevity. Together, the directory and file names SHOULD reveal the file's responsibility. For example, the checkout page's shipping calculation is easier to find in `checkout/shipping-fee.ts` than in `checkout/utils.ts`.
+`NAME-001` Names SHOULD reveal purpose where used. Clarity comes first. Paths SHOULD reveal file responsibilities. For shipping fees, `checkout/shipping-fee.ts` is clearer than `checkout/utils.ts`.
 
 `NAME-002` You SHOULD use familiar English words in full. Avoid obscure terms, invented abbreviations, and needless jargon.
 
-`NAME-003` Calls SHOULD make the action and object clear, e.g. `cancel_order(order)` or `order.cancel()`.
+`NAME-003` Calls SHOULD show action and object. For cancellation, prefer `cancel_order(order)` or `order.cancel()` to `process(order)`.
 
-`NAME-004` Variable names SHOULD describe their data. Boolean names SHOULD state when they are true. Prefer `has_enough_stock` to `stock_check`.
+`NAME-004` Variable names SHOULD describe their data. Boolean names SHOULD say when the value is true. Prefer `has_enough_stock` to `stock_check`.
 
 `NAME-005` Names MUST follow project conventions. Otherwise they SHOULD reflect language, identifier type, and visibility.
 
 `NAME-006` Classes, structs, interfaces, enums, and constants SHOULD follow language conventions.
 
-`NAME-007` You MUST preserve fixed third-party field names. Map them to local names via aliases, annotations, or adapters.
+`NAME-007` You MUST preserve external field names fixed by third parties. Map them via aliases, annotations, or adapters. Check serialized names after local renames.
 
 ## 4. Expressions
 
@@ -90,15 +90,15 @@ if accepted:
 
 `EXPR-001` You SHOULD express intent directly. Use idioms for sums, loops for per-item checks or early exits. Avoid deep nesting, complex chains, and needless type aliases. You MUST NOT nest ternary expressions.
 
-Reserve ternary expressions for a simple choice between two values. For multiple decisions, use explicit branches or a lookup table. Preserve the conditions under which each branch runs.
+Use ternaries for simple choices. For three shipping rates, use branches or a table. Preserve when each calculation runs.
 
-`EXPR-002` You SHOULD use idiomatic nullable types without layered wrappers.
+`EXPR-002` Nullable types SHOULD follow language idioms. Avoid redundant wrappers. If omission keeps a value and `null` clears it, preserve the distinction.
 
-`EXPR-003` You MUST preserve language and framework requirements for validation, serialization, async calls, and doc generation.
+`EXPR-003` You MUST preserve syntax required for validation, serialization, async calls, and doc generation. Check framework use before removing annotations.
 
-`EXPR-004` Conditions SHOULD mirror business rules. Avoid needless implicit conversions. Given an equivalent positive form like `is_available`, you MUST NOT negate a negative name as in `not is_not_available`.
+`EXPR-004` Conditions SHOULD mirror business rules. Avoid needless implicit conversions. If `is_available` is equivalent, you MUST NOT use a double negative like `not is_not_available`.
 
-`EXPR-005` You MAY return early for invalid input or exceptional cases. You SHOULD NOT invert the main rule just to exit early. For a full refund on paid, unshipped orders, state eligibility directly.
+`EXPR-005` You MAY return early for invalid input or exceptional cases. You SHOULD NOT invert the main rule just to exit early. For paid, unshipped orders, state eligibility for a full refund directly.
 
 ```python
 def calculate_refund(order):
@@ -107,25 +107,25 @@ def calculate_refund(order):
     return 0
 ```
 
-`EXPR-006` You MUST NOT hardcode business data, environment settings, account IDs, secrets, or deployment paths in business logic. Prefer existing data sources and configuration. `SPECIAL_CUSTOMER_ID = 10086` still hardcodes a customer.
+`EXPR-006` Business logic MUST NOT hardcode business data, environment settings, account IDs, secrets, or deployment paths. Prefer existing data sources and configuration. `SPECIAL_CUSTOMER_ID = 10086` still hardcodes a customer ID.
 
-`EXPR-007` Business decisions MUST follow explicit requirements. You MUST NOT hardcode inputs, outputs, or branches just to pass a test, match a sample, or handle one case.
+`EXPR-007` Business decisions MUST follow explicit requirements. You MUST NOT hardcode inputs, outputs, or branches just to pass a test, match a sample, or handle one case. Check another input under the same rule.
 
-`EXPR-008` Nonobvious fixed values SHOULD use descriptive constants or enums. Reuse existing definitions first. You MAY use clear literals (like zero in `quantity <= 0`), mathematical constants, and protocol-defined values directly. Tests may include synthetic data.
+`EXPR-008` Nonobvious fixed values SHOULD use descriptive constants or enums. Reuse definitions first. You MAY use clear literals (zero in `quantity <= 0`), mathematical constants, and protocol values directly. Tests may use synthetic data. Naming business data never exempts it from `EXPR-006`.
 
-`EXPR-009` If required rules, configuration, or data are missing, identify the gap. You MUST NOT invent defaults, return values, or fallback behavior.
+`EXPR-009` Identify missing rules, configuration, or data. You MUST NOT invent defaults, results, or fallbacks. A missing shipping rate does not imply free shipping.
 
 ### 4.2 Regular expressions and validation
 
-`EXPR-010` If any other approach meets the requirements and project constraints, you MUST NOT use a regular expression. First consider direct comparisons, string methods, set membership, separate checks, or an existing parser.
+`EXPR-010` If another approach meets requirements and project constraints, you MUST NOT use a regular expression. Check comparisons, string methods, sets, separate conditions, and existing parsers first.
 
-For example, use `url.startsWith('https://')` to check a literal prefix and `allowedRegions.has(region)` to check whether a region is allowed.
+Use `url.startsWith('https://')` for a prefix and `allowedRegions.has(region)` for membership. A prefix alone cannot validate a URL.
 
-`EXPR-011` When using a regular expression, the author MUST identify the specific requirement that alternatives cannot meet and encapsulate the pattern in a constant or function named for its business purpose. Brevity or convenience alone is insufficient.
+`EXPR-011` For a regular expression, you MUST explain why alternatives fall short and encapsulate it in a constant or function named for its business purpose. Brevity or convenience alone is insufficient.
 
-`EXPR-012` Treat a regular expression as complex if reviewers must trace it piece by piece to tell what matches. For complex patterns, the author MUST explain the criteria in business terms, give examples of matches and nonmatches, and write unit tests covering boundaries and likely false positives.
+`EXPR-012` A pattern is complex if readers must trace it piece by piece. For complex patterns, you MUST explain the business criteria, give matches and nonmatches, and write unit tests for boundaries and likely false positives.
 
-Assume the validation API accepts only regular expressions. An order ID consists of two uppercase English letters followed by six digits.
+Assume the validator requires a regular expression. Order IDs have two uppercase English letters followed by six digits.
 
 ```javascript
 import assert from 'node:assert/strict';
@@ -138,37 +138,37 @@ assert.doesNotMatch('AB12345', ORDER_ID_PATTERN);
 assert.doesNotMatch('AB1234567', ORDER_ID_PATTERN);
 ```
 
-`EXPR-013` You MUST NOT encode complex business logic in a single regular expression. Check independent conditions separately. For example, if the first two letters identify a region, validate the order ID format first, then check whether the region is allowed.
+`EXPR-013` You MUST NOT encode complex business logic in one regular expression. Check independent rules separately. If the first two letters identify a region, validate the format, then check the region.
 
-`EXPR-014` For common formats such as email addresses, mobile phone numbers, national ID numbers, dates, URLs, and IP addresses, you MUST give priority to validators from the standard library, the framework, or established libraries the project already uses. When an existing tool meets the requirements, you MUST NOT write your own regular expression or reimplement the validation logic. You SHOULD check additional business rules separately.
+`EXPR-014` For email addresses, mobile numbers, national IDs, dates, URLs, IP addresses, and similar formats, you MUST prefer validators from the standard library, framework, or established project libraries. If one suffices, you MUST NOT duplicate it or write a custom regex. You SHOULD check business restrictions separately.
 
 ### 4.3 State and derived values
 
-`STATE-001` Types and interfaces SHOULD rule out invalid states and argument combinations. Before creating an object or changing state, you MUST check business constraints the type system cannot enforce, including whether the current state allows the operation.
+`STATE-001` Types and interfaces SHOULD exclude invalid states and argument combinations. Before creating objects or changing state, you MUST check constraints the type system cannot enforce, including allowed transitions.
 
-For example, if every shipped order needs a tracking number, making it optional on all orders would allow a shipped order to omit it. Require the field on the shipped order type.
+If shipped orders require tracking numbers, making the field optional for all orders misses that constraint. Require it on the shipped order type.
 
-`STATE-002` Each business fact SHOULD have one authoritative source. Compute derived values on demand where practical. If you store a derived value, you MUST designate one owner to update or invalidate it when its inputs change. For example, recalculate a cart total when items change. Keep the amount charged at checkout as a historical snapshot.
+`STATE-002` Each business fact SHOULD have one authoritative source. Prefer on-demand calculation. Stored derived values MUST have one owner to update or invalidate them when inputs change. Recalculate cart totals as items change. Keep the amount paid as a snapshot.
 
 ### 4.4 Module boundaries and interfaces
 
-`API-001` Shared infrastructure, components, and utilities MUST NOT add branches, dependencies, or switches specific to one business workflow. Keep those decisions in the module that owns the workflow. For example, let the purchasing page choose the supplier price column. A shared table only needs to render the columns it receives.
+`API-001` Shared infrastructure, components, and utilities MUST NOT add workflow-specific branches, dependencies, or switches. Let the purchasing page select the supplier price column. The shared table needs no purchasing flag.
 
-`API-002` At integration boundaries, you MUST validate external inputs against the constraints the business logic relies on. You SHOULD translate source-specific fields, codes, units, and defaults into internal terms there and convert back on output. For example, if a supplier uses `Y` for disabled and `N` for enabled, map them to a boolean `disabled` field at the boundary. Handle unknown codes according to the contract.
+`API-002` At integration boundaries, you MUST validate inputs the business relies on. You SHOULD convert external fields, codes, units, and defaults to internal representations there and convert back on output. If a supplier uses `Y` for disabled and `N` for enabled, map them to a boolean `disabled`. Follow the contract for unknown codes.
 
-`API-003` Public interfaces MUST make side effects, possible errors, and the effects of failure or cancellation clear from the signature or documentation. For callbacks, specify when and how often they can run, whether they can run after completion, and how exceptions propagate.
+`API-003` Public signatures or docs MUST explain side effects, errors, and what persists after failure or cancellation. For callbacks, specify timing, frequency, possible calls after completion, and how exceptions propagate.
 
-`API-004` When changing an input accepted by a released version, you MUST compare how old values behave before and after the change. Include requests, configuration, and stored data. Check explicit values such as `false` and `0` separately from missing fields. Prefer an equivalent conversion.
+`API-004` When changing published inputs, you MUST compare old and new behavior for accepted requests, settings, or stored data. Distinguish explicit `false` or `0` from missing fields. Prefer equivalent conversions.
 
-- If ignoring a value preserves behavior, you SHOULD accept it silently.
-- If a requested effect is lost but the operation remains correct, you MUST tell the caller what changed and what migration options are available.
-- If ignoring a value would trigger a previously blocked action or produce an incorrect result, you MUST stop the affected operation and explain why. For example, after removing dry runs, reject old requests with `dryRun: true` before any write.
+- If ignoring a value changes nothing, you SHOULD accept it silently. For example, removing notifications has no effect on an empty recipient list.
+- If an effect is lost but the operation remains correct, you MUST explain the change and migration options to affected callers. In this example, notify callers with nonempty recipient lists.
+- If ignoring a value would trigger a prohibited action or give a wrong result, you MUST stop the affected operation and explain why. After removing dry runs, reject requests with `dryRun: true` before writing.
 
 ## 5. Formatting
 
 `FMT-001` You MUST follow project formatters, static checks, indentation, line endings, import order, and line limits. You MUST NOT add or replace tools unless asked.
 
-`FMT-002` Edits SHOULD match nearby code. Keep each block and expression consistent.
+`FMT-002` Where project rules leave a choice, edits SHOULD match nearby code. Keep each block and expression consistent.
 
 ## 6. Comments and docstrings
 
@@ -176,35 +176,35 @@ For example, if every shipped order needs a tracking number, making it optional 
 
 `CMT-002` Chinese prose MUST follow the applicable [writing rules](document-style-guide.md). Preserve syntax for parameter names, types, defaults, and exceptions.
 
-`CMT-003` Comments SHOULD briefly and precisely explain nonobvious constraints, trade-offs, or consequences.
+`CMT-003` Comments SHOULD briefly and accurately explain hidden constraints, trade-offs, or consequences.
 
 For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝整批订单。” to “每批 50 笔。”
 
-`CMT-004` Field descriptions SHOULD explain nonobvious purpose, defaults, and limits. Service docs SHOULD explain parameters, results, and exception triggers. Include what callers need when reading docs alone.
+`CMT-004` Field docs SHOULD explain nonobvious purpose, defaults, and limits. Service docs SHOULD explain parameters, results, and exception triggers. Check if callers can rely on the docs alone.
 
-`CMT-005` Refactors MUST preserve accurate parameter descriptions. When behavior changes, you MUST update affected comments and docstrings in the same change.
+`CMT-005` Refactors MUST preserve accurate parameter descriptions. When behavior changes, you MUST update affected comments and docstrings in the same change. Check defaults, units, and boundary conditions.
 
-`CMT-006` Comments MUST use valid language and documentation syntax. Typography MUST NOT break generators, formatters, or type checkers.
+`CMT-006` Comments MUST follow language and documentation syntax. Typography MUST NOT break generators, formatters, or type checkers.
 
-`CMT-007` Comments SHOULD NOT restate obvious code and MUST NOT retain stale explanations.
+`CMT-007` Comments SHOULD NOT repeat obvious code and MUST NOT retain stale explanations.
 
-`CMT-008` For unclear flow, you SHOULD first improve names, simplify branches, or split functions by responsibility. Comment nearby only if context is still needed to judge correctness.
+`CMT-008` For unclear logic, you SHOULD first improve names, simplify branches, or separate responsibilities. Add a nearby comment only for context still needed to verify correctness.
 
 ## 7. Git commit messages
 
-`GIT-001` A commit message MUST start with a header, followed by an optional body and an optional footer. Leave one blank line between sections. Limit each line to 100 characters.
+`GIT-001` A commit message MUST start with a header. Body and footer are optional, in that order. Leave one blank line between sections. Limit lines to 100 characters.
 
-`GIT-002` The header MUST follow `<type>(<scope>): <subject>` with one space after the ASCII colon. Only `scope` and its enclosing parentheses may be omitted together. For changes spanning multiple scopes, you MAY use `*`.
+`GIT-002` Headers MUST follow `<type>(<scope>): <subject>` with one space after the ASCII colon. Only `scope` and its parentheses may be omitted. Multiple scopes MAY use `*`.
 
-`GIT-003` You MUST choose the `type` that matches the change.
+`GIT-003` You MUST choose the `type` that describes the change.
 
-- `feat` for new features, `fix` for bug fixes, `refactor` for refactoring, `perf` for performance or user experience improvements, `style` for formatting only, `docs` for documentation, and `test` for tests.
-- `build` for builds or dependencies, `ci` for continuous integration, and `chore` for build processes or supporting tools.
-- `revert` for reversions, `merge` for merges, and `sync` for synchronizing fixes across branches.
+- `feat` new features, `fix` bug fixes, `refactor` refactoring, `perf` performance or user experience improvements, `style` formatting only, `docs` documentation, and `test` tests.
+- `build` builds or dependencies, `ci` continuous integration, and `chore` build processes or supporting tools.
+- `revert` reverts, `merge` merges, and `sync` fixes synchronized across branches.
 
-`GIT-004` You MUST use the present tense and imperative mood in both the `subject` and the body. Keep the subject short and omit trailing punctuation. Start an English subject with a lowercase letter. Explain the motivation in the body and compare the behavior before and after the change.
+`GIT-004` The `subject` and body MUST use the present tense and imperative mood. Keep the subject short with no final punctuation. Start English subjects lowercase. Revise `fix: Rejected empty orders.` to `fix: reject empty orders`. Explain why in the body and compare old and new behavior.
 
-`GIT-005` If the commit closes a GitHub issue, you MUST list it in the footer (e.g. `Closes #123`). For breaking changes, you MUST start the footer entry with `Breaking CHANGE:`, followed by one space or two newline characters, then the description.
+`GIT-005` If the commit closes GitHub issues, you MUST list them in the footer (e.g. `Closes #123`). For breaking changes, you MUST start the footer entry with `Breaking CHANGE:`, then one space or two newlines and the description.
 
 ## 8. Final review
 

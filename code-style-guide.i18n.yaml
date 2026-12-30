@@ -3,47 +3,47 @@
   en: "c7fb533aca1dc4ec"
   zh: "6743f4dae597571d"
 /code-and-comment-style-guide/1-principles:
-  en: "d386bf3d1e3ee69f"
-  zh: "a8fc785fae0928c2"
+  en: "98763d763b1df774"
+  zh: "44f9d43374b76f76"
   rules: [CODE-001, READ-001, CODE-002, CODE-003, CODE-004, CODE-005, CODE-006]
 /code-and-comment-style-guide/2-readability:
-  en: "9f1d2fbf4fcfaca0"
-  zh: "df92b550eef97012"
+  en: "b863b9293be66e3f"
+  zh: "f18236ce105d5ec9"
   rules: [READ-002, READ-003, READ-004, READ-005, READ-006, READ-007, READ-008, READ-009, READ-010, READ-011, READ-012, READ-013, READ-014, READ-015, READ-016, READ-017, READ-018]
 /code-and-comment-style-guide/3-naming:
-  en: "531e460b354eb8f4"
-  zh: "ce993ab1e39a50f6"
+  en: "3e8337f9f6bdb6bc"
+  zh: "e8d239bd924693e2"
   rules: [NAME-001, NAME-002, NAME-003, NAME-004, NAME-005, NAME-006, NAME-007]
 /code-and-comment-style-guide/4-expressions:
   en: "f4a5fb3681c5ac99"
   zh: "d85f0d6c160bab42"
 /code-and-comment-style-guide/4-expressions/4-1-values-and-control-flow:
-  en: "4a60a4059c3c9cc0"
-  zh: "bdc6a41033cdf7d2"
+  en: "71272a1267947b65"
+  zh: "f97b50f653b2b3ba"
   rules: [EXPR-001, EXPR-002, EXPR-003, EXPR-004, EXPR-005, EXPR-006, EXPR-007, EXPR-008, EXPR-009]
 /code-and-comment-style-guide/4-expressions/4-2-regular-expressions-and-validation:
-  en: "5930c186594069ac"
-  zh: "587b06100798f54b"
+  en: "0b02544d494e4357"
+  zh: "0fc5aedb7ddf18b3"
   rules: [EXPR-010, EXPR-011, EXPR-012, EXPR-013, EXPR-014]
 /code-and-comment-style-guide/4-expressions/4-3-state-and-derived-values:
-  en: "92417d3fd6256f1c"
-  zh: "ad48bdcd8220286b"
+  en: "1810ea068d4fcd44"
+  zh: "cc8100ab83a52419"
   rules: [STATE-001, STATE-002]
 /code-and-comment-style-guide/4-expressions/4-4-module-boundaries-and-interfaces:
-  en: "c91d92a72ab56c11"
-  zh: "03a61f77c03aad40"
+  en: "e3e411abbe4378dd"
+  zh: "cf7d1f06e636e897"
   rules: [API-001, API-002, API-003, API-004]
 /code-and-comment-style-guide/5-formatting:
-  en: "9b1b244e47e9e92d"
-  zh: "43cc733b37e73aba"
+  en: "6f8cc4e096eda84a"
+  zh: "7565e9737e79912e"
   rules: [FMT-001, FMT-002]
 /code-and-comment-style-guide/6-comments-and-docstrings:
-  en: "8b579ca31c259245"
-  zh: "6126f735d113b325"
+  en: "34f6c84732cc4ea1"
+  zh: "2e8461584ba8e987"
   rules: [CMT-001, CMT-002, CMT-003, CMT-004, CMT-005, CMT-006, CMT-007, CMT-008]
 /code-and-comment-style-guide/7-git-commit-messages:
-  en: "fbe9659431439461"
-  zh: "62bf125da9d22800"
+  en: "6a06d36457b5fd02"
+  zh: "b23aa0cbefc40d4d"
   rules: [GIT-001, GIT-002, GIT-003, GIT-004, GIT-005]
 /code-and-comment-style-guide/8-final-review:
   en: "c2e395977c36b809"
