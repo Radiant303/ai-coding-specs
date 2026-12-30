@@ -4,6 +4,8 @@ English | [中文](code-style-guide.zh.md)
 
 Help the code owner (Owner) verify changes. The project sets architecture, implementation strategy, testing, and workflow.
 
+Some design and review rules draw on DeepSeek Harness, section G (G.1, G.2, and G.4–G.9).
+
 ## 1. Principles
 
 **MUST** means required, **MUST NOT** prohibited. **SHOULD** and **SHOULD NOT** mean follow or avoid by default unless justified. **MAY** means optional. Keep IDs stable. Never reuse retired IDs.
@@ -19,6 +21,8 @@ Help the code owner (Owner) verify changes. The project sets architecture, imple
 `CODE-004` Comment-only edits MUST NOT change behavior.
 
 `CODE-005` For local requirements, edits SHOULD stay local. Changes SHOULD NOT include unrelated refactoring, renames, file moves, or whole-file formatting.
+
+`CODE-006` When adding or changing a rule in this guide, you SHOULD state when it applies, what problem it prevents, and what counts as a violation. Explain how a reviewer or an automated check can spot violations. For ambiguous cases, compare a violation and a valid solution for the same task. State when exceptions apply.
 
 ## 2. Readability
 
@@ -82,7 +86,11 @@ if accepted:
 
 ## 4. Expressions
 
-`EXPR-001` You SHOULD express intent directly. Use idioms for sums, loops for per-item checks or early exits. Avoid deep nesting, complex chains, and needless type aliases.
+### 4.1 Values and control flow
+
+`EXPR-001` You SHOULD express intent directly. Use idioms for sums, loops for per-item checks or early exits. Avoid deep nesting, complex chains, and needless type aliases. You MUST NOT nest ternary expressions.
+
+Reserve ternary expressions for a simple choice between two values. For multiple decisions, use explicit branches or a lookup table. Preserve the conditions under which each branch runs.
 
 `EXPR-002` You SHOULD use idiomatic nullable types without layered wrappers.
 
@@ -106,6 +114,8 @@ def calculate_refund(order):
 `EXPR-008` Nonobvious fixed values SHOULD use descriptive constants or enums. Reuse existing definitions first. You MAY use clear literals (like zero in `quantity <= 0`), mathematical constants, and protocol-defined values directly. Tests may include synthetic data.
 
 `EXPR-009` If required rules, configuration, or data are missing, identify the gap. You MUST NOT invent defaults, return values, or fallback behavior.
+
+### 4.2 Regular expressions and validation
 
 `EXPR-010` If any other approach meets the requirements and project constraints, you MUST NOT use a regular expression. First consider direct comparisons, string methods, set membership, separate checks, or an existing parser.
 
@@ -131,6 +141,28 @@ assert.doesNotMatch('AB1234567', ORDER_ID_PATTERN);
 `EXPR-013` You MUST NOT encode complex business logic in a single regular expression. Check independent conditions separately. For example, if the first two letters identify a region, validate the order ID format first, then check whether the region is allowed.
 
 `EXPR-014` For common formats such as email addresses, mobile phone numbers, national ID numbers, dates, URLs, and IP addresses, you MUST give priority to validators from the standard library, the framework, or established libraries the project already uses. When an existing tool meets the requirements, you MUST NOT write your own regular expression or reimplement the validation logic. You SHOULD check additional business rules separately.
+
+### 4.3 State and derived values
+
+`STATE-001` Types and interfaces SHOULD rule out invalid states and argument combinations. Before creating an object or changing state, you MUST check business constraints the type system cannot enforce, including whether the current state allows the operation.
+
+For example, if every shipped order needs a tracking number, making it optional on all orders would allow a shipped order to omit it. Require the field on the shipped order type.
+
+`STATE-002` Each business fact SHOULD have one authoritative source. Compute derived values on demand where practical. If you store a derived value, you MUST designate one owner to update or invalidate it when its inputs change. For example, recalculate a cart total when items change. Keep the amount charged at checkout as a historical snapshot.
+
+### 4.4 Module boundaries and interfaces
+
+`API-001` Shared infrastructure, components, and utilities MUST NOT add branches, dependencies, or switches specific to one business workflow. Keep those decisions in the module that owns the workflow. For example, let the purchasing page choose the supplier price column. A shared table only needs to render the columns it receives.
+
+`API-002` At integration boundaries, you MUST validate external inputs against the constraints the business logic relies on. You SHOULD translate source-specific fields, codes, units, and defaults into internal terms there and convert back on output. For example, if a supplier uses `Y` for disabled and `N` for enabled, map them to a boolean `disabled` field at the boundary. Handle unknown codes according to the contract.
+
+`API-003` Public interfaces MUST make side effects, possible errors, and the effects of failure or cancellation clear from the signature or documentation. For callbacks, specify when and how often they can run, whether they can run after completion, and how exceptions propagate.
+
+`API-004` When changing an input accepted by a released version, you MUST compare how old values behave before and after the change. Include requests, configuration, and stored data. Check explicit values such as `false` and `0` separately from missing fields. Prefer an equivalent conversion.
+
+- If ignoring a value preserves behavior, you SHOULD accept it silently.
+- If a requested effect is lost but the operation remains correct, you MUST tell the caller what changed and what migration options are available.
+- If ignoring a value would trigger a previously blocked action or produce an incorrect result, you MUST stop the affected operation and explain why. For example, after removing dry runs, reject old requests with `dryRun: true` before any write.
 
 ## 5. Formatting
 
@@ -177,7 +209,9 @@ For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝�
 ## 8. Final review
 
 - Can the Owner verify the flow, conditions, boundaries, and exceptions directly?
+- Can callers construct invalid states? Can changes to source data leave derived values stale?
 - Are side effects and failure states clear?
+- Would an existing request or configuration trigger a different action after an upgrade?
 - Are any jumps, abstractions, comments, or edits unnecessary?
 
 Verify project conventions, exempt content, and unchanged behavior for comment-only edits.

@@ -1,11 +1,11 @@
 # 核对中英文版后，运行 `python scripts/check_i18n.py --write code-style-guide.md` 更新记录。
 /code-and-comment-style-guide:
-  en: "1f5eebf53c9644cb"
-  zh: "62d9670eaeacbca1"
+  en: "c7fb533aca1dc4ec"
+  zh: "6743f4dae597571d"
 /code-and-comment-style-guide/1-principles:
-  en: "e741678998d28460"
-  zh: "bad80731169a8c34"
-  rules: [CODE-001, READ-001, CODE-002, CODE-003, CODE-004, CODE-005]
+  en: "d386bf3d1e3ee69f"
+  zh: "a8fc785fae0928c2"
+  rules: [CODE-001, READ-001, CODE-002, CODE-003, CODE-004, CODE-005, CODE-006]
 /code-and-comment-style-guide/2-readability:
   en: "9f1d2fbf4fcfaca0"
   zh: "df92b550eef97012"
@@ -15,9 +15,24 @@
   zh: "ce993ab1e39a50f6"
   rules: [NAME-001, NAME-002, NAME-003, NAME-004, NAME-005, NAME-006, NAME-007]
 /code-and-comment-style-guide/4-expressions:
-  en: "35d2e61ba31acee9"
-  zh: "22687cb5fc82a92b"
-  rules: [EXPR-001, EXPR-002, EXPR-003, EXPR-004, EXPR-005, EXPR-006, EXPR-007, EXPR-008, EXPR-009, EXPR-010, EXPR-011, EXPR-012, EXPR-013, EXPR-014]
+  en: "f4a5fb3681c5ac99"
+  zh: "d85f0d6c160bab42"
+/code-and-comment-style-guide/4-expressions/4-1-values-and-control-flow:
+  en: "4a60a4059c3c9cc0"
+  zh: "bdc6a41033cdf7d2"
+  rules: [EXPR-001, EXPR-002, EXPR-003, EXPR-004, EXPR-005, EXPR-006, EXPR-007, EXPR-008, EXPR-009]
+/code-and-comment-style-guide/4-expressions/4-2-regular-expressions-and-validation:
+  en: "5930c186594069ac"
+  zh: "587b06100798f54b"
+  rules: [EXPR-010, EXPR-011, EXPR-012, EXPR-013, EXPR-014]
+/code-and-comment-style-guide/4-expressions/4-3-state-and-derived-values:
+  en: "92417d3fd6256f1c"
+  zh: "ad48bdcd8220286b"
+  rules: [STATE-001, STATE-002]
+/code-and-comment-style-guide/4-expressions/4-4-module-boundaries-and-interfaces:
+  en: "c91d92a72ab56c11"
+  zh: "03a61f77c03aad40"
+  rules: [API-001, API-002, API-003, API-004]
 /code-and-comment-style-guide/5-formatting:
   en: "9b1b244e47e9e92d"
   zh: "43cc733b37e73aba"
@@ -31,5 +46,5 @@
   zh: "62bf125da9d22800"
   rules: [GIT-001, GIT-002, GIT-003, GIT-004, GIT-005]
 /code-and-comment-style-guide/8-final-review:
-  en: "5a1ebf446c250036"
-  zh: "d7feb34bebc7a70d"
+  en: "c2e395977c36b809"
+  zh: "983303b8b5b00bae"
