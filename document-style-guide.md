@@ -12,8 +12,6 @@ English | [中文](document-style-guide.zh.md)
 
 Use this guide to write, edit, and review Chinese technical documents, comments, and docstrings.
 
-Adapted from [Chinese technical writing guidelines](https://github.com/ruanyf/document-style-guide).
-
 ## 2. Applying the rules
 
 ### 2.1 Requirement levels

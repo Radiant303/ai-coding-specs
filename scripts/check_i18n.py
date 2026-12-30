@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ("code-style-guide.md", "document-style-guide.md")
+AUTO_MARKER = "[AUTO]"
 LINK = re.compile(r"\]\(([^)]+)\)")
 HEADING = re.compile(r"^(#+) (?:(\d+(?:\.\d+)*)\.? )?(.+)$")
 RULE = re.compile(r"^`([A-Z]+-\d{3})`(?:：|:?\s)")
@@ -22,6 +23,7 @@ class Section:
     lines: list[str] = field(default_factory=list)
     structure: list[tuple] = field(default_factory=list)
     rules: list[str] = field(default_factory=list)
+    auto_checks: dict[str, tuple[int, str]] = field(default_factory=dict)
 
     def calculate_content_hash(self) -> str:
         """计算章节内容的哈希值，用于检测上次核对后的改动。"""
@@ -101,6 +103,26 @@ def record_text_structure(
     section.structure.append(("links", extract_link_targets(line, is_chinese)))
 
 
+def record_auto_check(
+    section: Section, rule: re.Match[str] | None, line: str, name: str, line_number: int
+) -> None:
+    """正文可引用标记，只有规则编号后的行内代码才声明自动检查。"""
+    count = line.upper().count(AUTO_MARKER)
+    if not count:
+        return
+    marker = f"`{AUTO_MARKER}`"
+    if not rule and not line.lstrip().startswith((marker, AUTO_MARKER)):
+        return
+    prefix = marker + " "
+    location = f"{name}:{line_number}"
+    if count != 1 or not rule or not line.startswith(prefix, rule.end()):
+        raise ValueError(f"{location} expected one {marker} immediately after the rule ID")
+    requirement = line[rule.end() + len(prefix):].strip()
+    if not requirement:
+        raise ValueError(f"{location} missing requirement after {AUTO_MARKER}")
+    section.auto_checks[rule[1]] = (line_number, requirement)
+
+
 def read_sections(source: str, is_chinese: bool) -> list[Section]:
     """按标题划分章节，提取文档结构、规则编号和示例。"""
     if is_chinese:
@@ -146,6 +168,7 @@ def read_sections(source: str, is_chinese: bool) -> list[Section]:
                 raise ValueError(f"{name}:{line_number} duplicate rule {rule_id}")
             defined_rule_ids.add(rule_id)
             section.rules.append(rule_id)
+        record_auto_check(section, rule, line, name, line_number)
         record_text_structure(section, line, is_chinese, referenced_rule_ids)
 
     if in_code_block:
@@ -179,6 +202,9 @@ def build_record(source: str) -> str:
 
         if en.rules != zh.rules:
             raise ValueError(f"{source} {key} rule IDs differ: {en.rules} vs {zh.rules}")
+        mismatched = en.auto_checks.keys() ^ zh.auto_checks.keys()
+        if mismatched:
+            raise ValueError(f"{source} {key} {AUTO_MARKER} differs for {sorted(mismatched)}")
         for english_element, chinese_element in zip_longest(en.structure, zh.structure):
             if english_element != chinese_element:
                 raise ValueError(
@@ -206,9 +232,14 @@ def find_first_changed_section(actual: str, expected: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument(
         "--write", nargs="+", choices=GUIDES, metavar="FILE",
         help="指定已核对的英文版文件名，更新对应的 YAML 记录。",
+    )
+    options.add_argument(
+        "--list-auto", action="store_true",
+        help="校验通过后，列出英文版代码规范中标记为 [AUTO] 的要求。",
     )
     args = parser.parse_args()
     instructions = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
@@ -229,7 +260,8 @@ def main() -> int:
             continue
         actual = record.read_text(encoding="utf-8") if record.exists() else ""
         if actual == expected:
-            print(f"OK {record.name}")
+            if not args.list_auto:
+                print(f"OK {record.name}")
             continue
 
         has_outdated_records = True
@@ -239,7 +271,14 @@ def main() -> int:
             "then run --write with the English filename.",
             file=sys.stderr,
         )
-    return int(has_outdated_records)
+    if has_outdated_records:
+        return 1
+    if args.list_auto:
+        source = "code-style-guide.md"
+        for section in read_sections(source, is_chinese=False):
+            for rule_id, (number, requirement) in section.auto_checks.items():
+                print(f"{rule_id}\t{source}:{number}\t{requirement}")
+    return 0
 
 
 if __name__ == "__main__":

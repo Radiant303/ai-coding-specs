@@ -12,8 +12,6 @@ language: zh-CN
 
 本规范用于编写、修改和审核中文技术文档、注释和文档字符串。
 
-本规范改写自[《中文技术文档的写作规范》](https://github.com/ruanyf/document-style-guide)。
-
 ## 2. 规则的使用
 
 ### 2.1 强制程度

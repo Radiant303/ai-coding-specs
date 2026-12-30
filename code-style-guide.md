@@ -4,8 +4,6 @@ English | [中文](code-style-guide.zh.md)
 
 Help the code owner (Owner) verify changes. The project sets architecture, implementation strategy, testing, and workflow.
 
-Some design and review rules draw on DeepSeek Harness, section G (G.1, G.2, and G.4–G.9).
-
 ## 1. Principles
 
 **MUST** means required, **MUST NOT** prohibited. **SHOULD** and **SHOULD NOT** mean follow or avoid by default unless justified. **MAY** means optional. Keep IDs stable. Never reuse retired IDs.
@@ -14,7 +12,9 @@ Some design and review rules draw on DeepSeek Harness, section G (G.1, G.2, and 
 
 `READ-001` Among correct, safe solutions that fit the project, you MUST prioritize ease of reading and review for the Owner. When advice conflicts, favor directly verifiable business conditions and outcomes.
 
-`CODE-002` Style checks MUST cover only new or changed content. Correctness checks SHOULD cover affected callers, implementations, and docs as needed.
+`CODE-002` `[AUTO]` Style checks MUST report violations only in new or changed content.
+
+Correctness checks SHOULD cover affected callers, implementations, and docs as needed.
 
 `CODE-003` You MUST preserve syntax in code, commands, paths, URLs, identifiers, and tool directives.
 
@@ -23,6 +23,12 @@ Some design and review rules draw on DeepSeek Harness, section G (G.1, G.2, and 
 `CODE-005` Local tasks SHOULD change only relevant code and docs. You SHOULD NOT include unrelated refactors, renames, moves, or whole-file formatting.
 
 `CODE-006` New or revised rules in this guide SHOULD state scope, risk, and how to detect violations by review or automation. For ambiguous cases, compare a violation and a valid solution for the same task. State any exceptions.
+
+For every requirement a script can independently pass or fail, you MUST put `[AUTO]` in inline code immediately after the rule ID. The marker covers only that line. Leave requirements that need judgment in a separate, unmarked paragraph.
+
+`CODE-007` Once the project language or stack is known, you SHOULD provide check scripts in `scripts/` at the project root and document the commands. When adopting or updating this guide, you MUST enforce all applicable marked requirements. Reuse existing checks and fill gaps with the project toolchain.
+
+Check code on change and commit messages before committing. On failure, report the rule ID and location and exit with a nonzero status to block the change. Focus review on unmarked requirements. If the toolchain cannot run a check, explain why and verify it manually.
 
 ## 2. Readability
 
@@ -78,7 +84,9 @@ if accepted:
 
 `NAME-004` Variable names SHOULD describe their data. Boolean names SHOULD say when the value is true. Prefer `has_enough_stock` to `stock_check`.
 
-`NAME-005` Names MUST follow project conventions. Otherwise they SHOULD reflect language, identifier type, and visibility.
+`NAME-005` `[AUTO]` Identifiers MUST pass the project's configured naming checks.
+
+Names MUST follow other project conventions. Where unspecified, they SHOULD reflect language, identifier type, and visibility.
 
 `NAME-006` Classes, structs, interfaces, enums, and constants SHOULD follow language conventions.
 
@@ -88,7 +96,9 @@ if accepted:
 
 ### 4.1 Values and control flow
 
-`EXPR-001` You SHOULD express intent directly. Use idioms for sums, loops for per-item checks or early exits. Avoid deep nesting, complex chains, and needless type aliases. You MUST NOT nest ternary expressions.
+`EXPR-001` `[AUTO]` A ternary expression MUST NOT contain another ternary in its condition or either branch. Check the syntax tree, ignoring comments and string text.
+
+You SHOULD express intent directly. Use idioms for sums, loops for per-item checks or early exits. Avoid deep nesting, complex chains, and needless type aliases.
 
 Use ternaries for simple choices. For three shipping rates, use branches or a table. Preserve when each calculation runs.
 
@@ -166,7 +176,9 @@ If shipped orders require tracking numbers, making the field optional for all or
 
 ## 5. Formatting
 
-`FMT-001` You MUST follow project formatters, static checks, indentation, line endings, import order, and line limits. You MUST NOT add or replace tools unless asked.
+`FMT-001` `[AUTO]` Code MUST pass configured formatting and static checks, including checks for indentation, line endings, import order, and line length.
+
+You MUST follow other project formatting conventions. You MUST NOT add or replace tools unless asked.
 
 `FMT-002` Where project rules leave a choice, edits SHOULD match nearby code. Keep each block and expression consistent.
 
@@ -184,7 +196,9 @@ For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝�
 
 `CMT-005` Refactors MUST preserve accurate parameter descriptions. When behavior changes, you MUST update affected comments and docstrings in the same change. Check defaults, units, and boundary conditions.
 
-`CMT-006` Comments MUST follow language and documentation syntax. Typography MUST NOT break generators, formatters, or type checkers.
+`CMT-006` `[AUTO]` Comments and docstrings MUST pass configured syntax, documentation generation, formatting, and type checks.
+
+Comments MUST follow language and documentation syntax. Typography MUST NOT break syntax required by tools.
 
 `CMT-007` Comments SHOULD NOT repeat obvious code and MUST NOT retain stale explanations.
 
@@ -192,19 +206,25 @@ For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝�
 
 ## 7. Git commit messages
 
-`GIT-001` A commit message MUST start with a header. Body and footer are optional, in that order. Leave one blank line between sections. Limit lines to 100 characters.
+`GIT-001` `[AUTO]` A commit message MUST start with a header. Body and footer are optional, in that order. Leave one blank line between sections. Limit lines to 100 characters.
 
-`GIT-002` Headers MUST follow `<type>(<scope>): <subject>` with one space after the ASCII colon. Only `scope` and its parentheses may be omitted. Multiple scopes MAY use `*`.
+`GIT-002` `[AUTO]` Headers MUST follow `<type>(<scope>): <subject>` with one space after the ASCII colon. Only `scope` and its parentheses may be omitted. Multiple scopes MAY use `*`.
 
-`GIT-003` You MUST choose the `type` that describes the change.
+`GIT-003` `[AUTO]` The `type` MUST appear in the following list.
 
 - `feat` new features, `fix` bug fixes, `refactor` refactoring, `perf` performance or user experience improvements, `style` formatting only, `docs` documentation, and `test` tests.
 - `build` builds or dependencies, `ci` continuous integration, and `chore` build processes or supporting tools.
 - `revert` reverts, `merge` merges, and `sync` fixes synchronized across branches.
 
-`GIT-004` The `subject` and body MUST use the present tense and imperative mood. Keep the subject short with no final punctuation. Start English subjects lowercase. Revise `fix: Rejected empty orders.` to `fix: reject empty orders`. Explain why in the body and compare old and new behavior.
+The selected type MUST describe the actual change.
 
-`GIT-005` If the commit closes GitHub issues, you MUST list them in the footer (e.g. `Closes #123`). For breaking changes, you MUST start the footer entry with `Breaking CHANGE:`, then one space or two newlines and the description.
+`GIT-004` `[AUTO]` The `subject` MUST NOT end in punctuation. If it starts with an English letter, use lowercase.
+
+The subject and body MUST use the present tense and imperative mood. Keep the subject short. Revise `fix: Rejected empty orders.` to `fix: reject empty orders`. Explain why in the body and compare old and new behavior.
+
+`GIT-005` `[AUTO]` A breaking change footer entry MUST start with `Breaking CHANGE:`, followed by one space or two newlines and a description.
+
+You MUST disclose any breaking changes in the footer. If the commit closes GitHub issues, you MUST list them there (e.g. `Closes #123`).
 
 ## 8. Final review
 
