@@ -7,8 +7,8 @@
   zh: "a5ecb17a09f12282"
   rules: [CODE-001, READ-001, CODE-002, CODE-003, CODE-004, CODE-005, CODE-006, CODE-007]
 /code-and-comment-style-guide/2-readability:
-  en: "b863b9293be66e3f"
-  zh: "f18236ce105d5ec9"
+  en: "017dda59c79a39ac"
+  zh: "73f4d38935c94244"
   rules: [READ-002, READ-003, READ-004, READ-005, READ-006, READ-007, READ-008, READ-009, READ-010, READ-011, READ-012, READ-013, READ-014, READ-015, READ-016, READ-017, READ-018]
 /code-and-comment-style-guide/3-naming:
   en: "a74bc8c77676f4d1"
@@ -38,8 +38,8 @@
   zh: "9bc37389b138a6ed"
   rules: [FMT-001, FMT-002]
 /code-and-comment-style-guide/6-comments-and-docstrings:
-  en: "89d9dc7abb0317d7"
-  zh: "83bde5e90f11be62"
+  en: "18733498c134b416"
+  zh: "eab5d471a56d1e6a"
   rules: [CMT-001, CMT-002, CMT-003, CMT-004, CMT-005, CMT-006, CMT-007, CMT-008]
 /code-and-comment-style-guide/7-git-commit-messages:
   en: "af053373f97ad82c"

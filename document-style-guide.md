@@ -70,21 +70,23 @@ Where alternatives exist, you SHOULD follow consistent usage in the document. Ot
 
 `PAR-001` Each paragraph MUST cover one topic.
 
-`PAR-002` You SHOULD open with the topic sentence, then develop its idea.
+`PAR-002` You SHOULD open with the topic sentence, then develop its idea. Group related information by task. In longer passages, use subheadings to separate tasks and explain complex processes step by step.
 
 `PAR-003` In fixed layouts only, paragraphs MUST fit within 7 lines and SHOULD stay within 4.
 
 `PAR-004` Ordinary paragraphs MUST start flush left with one blank line between them. Preserve indentation for lists, code, and syntax.
 
-`PAR-005` Tone SHOULD be calm and affirmative. Avoid exclamations.
+`PAR-005` Tone SHOULD be calm and affirmative. Avoid exclamations. Lead with what a feature does and why. Avoid defensive writing. Skip justifications and disclaimers that merely anticipate objections.
+
+Mention limits, exceptions, risks, or skipped operations briefly and only when they affect how readers use the feature, interpret results, or protect data.
 
 ## 6. Sentences and wording
 
-`TXT-001` Unpunctuated sentences and comma-separated clauses SHOULD stay within 20 characters. Allow 21–29, and 30–40 only if clear. Above 40, you MUST split or rewrite unless the meaning is clear and splitting would distort it.
+`TXT-001` You SHOULD prioritize clarity over brevity. Use 20 characters as a guide for unpunctuated sentences and comma-separated clauses. Use more words when they clarify who does what and under which conditions. Above 40 characters, you MUST split or rewrite unless splitting would distort the meaning or make the text harder to follow.
 
 `TXT-002` Sentences joined by commas MUST stay within 100 characters. In the final fixed layout, they MUST fit within 3 lines. Count rendered characters excluding code and URLs.
 
-`TXT-101` You SHOULD use simple or compound sentences. Avoid deep nesting.
+`TXT-101` You SHOULD use simple or compound sentences. Avoid deep nesting. Connect sentences naturally. Make sequence, cause, or contrast clear where relevant. Avoid mechanically repeating the same sentence pattern.
 
 `TXT-102` You SHOULD use affirmative phrasing. When it conveys the original meaning clearly and accurately, you MUST NOT use a double negative. This guide also treats sentences that negate both a condition and its consequence as double negatives.
 
@@ -95,13 +97,18 @@ Where alternatives exist, you SHOULD follow consistent usage in the document. Ot
 
 `TXT-103` You SHOULD prefer active voice.
 
-`TXT-104` You MUST use standard, familiar modern Chinese. Avoid slang, obscure or invented terms, and needless classical expressions.
+`TXT-104` You MUST use standard, natural, plain modern Chinese. Avoid slang, obscure or invented terms, and needless classical expressions.
 
 `TXT-105` You MUST distinguish adjective + 的 + noun, adverb + 地 + verb, and verb + 得 + complement.
 
 `TXT-106` Pronouns MUST refer unambiguously to one thing. Repeat nouns as needed.
 
-`TXT-107` You SHOULD avoid stacked modifiers. State conditions and explanations separately.
+`TXT-107` You SHOULD avoid strings of technical terms or modifiers. Keep essential terms and use specific verbs to show how they relate. Conditions and explanations can stand alone. A formula can express a calculation directly.
+
+| Overly compressed | Clearer |
+| --- | --- |
+| 按本轮基年关联方法版本，按回测目标年关联实际值。 | 回测时，先根据本轮的基年查找对应的方法版本，再查出目标年份的实际值。 |
+| 差额均为分项计算结果减去公布值，保留原表单位。 | 差额 = 分项计算结果 − 公布值。差额沿用原表的单位。 |
 
 `TXT-108` Each concept MUST have one consistent name per document. Use that name or its defined abbreviation directly.
 
@@ -162,10 +169,10 @@ For example, state the limit at submission and link to retry details.
 You MUST check new or changed content in order.
 
 1. Check scope, exempt spans, and unchanged behavior under `AI-006`.
-2. Verify claims and examples, disclose limits, and credit sources (section 14).
+2. Verify claims and examples, disclose verification limits under `AI-104`, and credit sources (section 14).
 3. Check heading levels, paragraph focus, and filenames.
-4. Review length, negatives, passive voice, and ambiguous pronouns.
-5. Check timing, consistent action terms, justified exclusions, and scannability. Put prerequisites first.
+4. Review length, negatives, passive voice, and ambiguous pronouns. Read adjacent sentences together. Can readers tell how they relate?
+5. Check timing, consistent action terms, and scannability. Keep only necessary explanations of exclusions. Put prerequisites first.
 6. Check names, references, and mappings. Keep essential reminders without redundancy.
 7. Check spacing, punctuation, numbers, and English conventions.
 8. Check consistency and resolve conflicts under section 2.2.

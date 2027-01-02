@@ -54,7 +54,7 @@ Check code on change and commit messages before committing. On failure, report t
 
 `READ-012` If intent requires mental tracing, you SHOULD first improve names, clarify the algorithm, or extract a function.
 
-`READ-013` Comments SHOULD explain why. See `CMT-003`.
+`READ-013` Comments SHOULD explain design intent that the code leaves unclear. See `CMT-003`.
 
 `READ-014` You MUST retain necessary error handling and safety checks. For example, failed authorization must still block restricted operations.
 
@@ -188,11 +188,16 @@ You MUST follow other project formatting conventions. You MUST NOT add or replac
 
 `CMT-002` Chinese prose MUST follow the applicable [writing rules](document-style-guide.md). Preserve syntax for parameter names, types, defaults, and exceptions.
 
-`CMT-003` Comments SHOULD briefly and accurately explain hidden constraints, trade-offs, or consequences.
+`CMT-003` In comments and docstrings, you SHOULD explain what the code does and why in the plain language you would use with a colleague. For complex logic, walk through the key decisions and explain the reasons behind them.
 
-For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝整批订单。” to “每批 50 笔。”
+Would removing an extra detail affect how callers use the code, interpret results, or protect data? If not, omit it.
 
-`CMT-004` Field docs SHOULD explain nonobvious purpose, defaults, and limits. Service docs SHOULD explain parameters, results, and exception triggers. Check if callers can rely on the docs alone.
+- To explain where the years come from, write “根据普查目录和 WorldPop 文件名登记数据年份”. Omit “不加载栅格像元”.
+- For CSV exports, keep “写入中断时，文件可能不完整” so callers can decide whether to use the file.
+
+`CMT-004` Field docs SHOULD explain purpose, defaults, and limits that the declaration leaves unclear. Service docs SHOULD fill gaps in the signature by explaining what parameters and results mean and when exceptions occur.
+
+Describe the boolean field as “是否为新分析的默认版本”. Document “只能选择一个已发布的版本” on the interface that sets the default version.
 
 `CMT-005` Refactors MUST preserve accurate parameter descriptions. When behavior changes, you MUST update affected comments and docstrings in the same change. Check defaults, units, and boundary conditions.
 
@@ -200,7 +205,9 @@ For `BATCH_SIZE = 50`, prefer “每批超过 50 笔时，物流接口会拒绝�
 
 Comments MUST follow language and documentation syntax. Typography MUST NOT break syntax required by tools.
 
-`CMT-007` Comments SHOULD NOT repeat obvious code and MUST NOT retain stale explanations.
+`CMT-007` Comments SHOULD NOT restate obvious operations or explain basic concepts familiar to the intended readers. If the project gives a familiar term a special meaning, explain that meaning. Comments MUST NOT retain stale explanations.
+
+For example, a list of years needs only “按升序返回有观测值的年份。”
 
 `CMT-008` For unclear logic, you SHOULD first improve names, simplify branches, or separate responsibilities. Add a nearby comment only for context still needed to verify correctness.
 
